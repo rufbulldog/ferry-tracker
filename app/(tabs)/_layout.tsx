@@ -41,6 +41,15 @@ export default function TabLayout() {
           }}
         />
         <Tabs.Screen
+          name="vessels"
+          options={{
+            title: 'Vessels',
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="map-outline" size={size} color={color} />
+            ),
+          }}
+        />
+        <Tabs.Screen
           name="trends"
           options={{
             title: 'Trends',
@@ -70,7 +79,7 @@ export default function TabLayout() {
           }}
         />
       </Tabs>
-      {pathname !== '/' && <CheckInFAB />}
+      {pathname !== '/' && pathname !== '/vessels' && <CheckInFAB />}
     </View>
   );
 }

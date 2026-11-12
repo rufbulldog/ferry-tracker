@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: app/(tabs)/index.tsx
-content_sha: c331d39d9ee754ea550d7038e261b7cbdadbdee8787c4cdb5bc654f725dd6906
+content_sha: 0ddc47c1e44c7f43b51dfced458b4a195009d61c205f1a4107c91c633a019121
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-11-03T07:59:21.865Z
+last_audited: 2026-11-12T07:28:28.168Z
 ---
 
 # index.tsx
 
 **Path:** `app/(tabs)/index.tsx`
-**Lines:** 594
+**Lines:** 595
 **Language:** TypeScript (TSX)
 
 ## Exports
@@ -49,5 +49,5 @@ last_audited: 2026-11-03T07:59:21.865Z
 - `@react-native-async-storage/async-storage` (`default as AsyncStorage`)
 - `@tanstack/react-query` (`useQueryClient`)
 - `react` (`useState`, `useCallback`, `useMemo`, `useRef`, `useEffect`)
-- `react-native` (`View`, `StyleSheet`, `ScrollView`, `RefreshControl`, `Animated`)
-- `react-native-paper` (`Text`, `Card`, `ActivityIndicator`)
+- `react-native` (`View`, `StyleSheet`, `ScrollView`, `RefreshControl`, `Animated`, `ActivityIndicator`)
+- `react-native-paper` (`Text`, `Card`)
