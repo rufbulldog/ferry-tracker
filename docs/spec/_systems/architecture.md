@@ -6,7 +6,7 @@ discovered_from: code-graph + repo config
 resource_count: 17
 extractor_version: 1.0.2
 renderer_version: 1.0.2
-last_audited: 2026-11-03T07:59:21.949Z
+last_audited: 2026-11-12T07:28:28.260Z
 ---
 
 # Architecture overview — System Spec

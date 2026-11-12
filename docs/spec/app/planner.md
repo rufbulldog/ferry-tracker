@@ -2,10 +2,10 @@
 type: l1-file
 spec_version: 1
 source: app/planner.tsx
-content_sha: 84f94d1daab4c7ee824eb12ad6a7aec04427eac0c6d3b0b318f6d08e993ddbe2
+content_sha: edf9c4429c19c7eef08318bd36dc817d4bd06acd6737ea850adbac4835a4e61f
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-09-14T02:10:09.278Z
+last_audited: 2026-11-12T07:28:28.178Z
 ---
 
 # planner.tsx
@@ -40,6 +40,6 @@ last_audited: 2026-09-14T02:10:09.278Z
 - `@expo/vector-icons` (`Ionicons`)
 - `expo-router` (`useRouter`)
 - `react` (`useMemo`, `useState`)
-- `react-native` (`View`, `StyleSheet`, `ScrollView`, `TouchableOpacity`, `Modal`, `Pressable`)
-- `react-native-paper` (`Text`, `ActivityIndicator`)
+- `react-native` (`View`, `StyleSheet`, `ScrollView`, `TouchableOpacity`, `Modal`, `Pressable`, `ActivityIndicator`)
+- `react-native-paper` (`Text`)
 - `react-native-safe-area-context` (`useSafeAreaInsets`)

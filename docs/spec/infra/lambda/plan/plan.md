@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: infra/lambda/plan/plan.ts
-content_sha: 4e684e3c2cdfe0b2b94a4ee73f9574c16996ff2ad9fa9f204f7208bde8b49eec
+content_sha: d075254d0d4f33366b5e87161ffc3f84abc52c4b9b24ea85b795bbcacc16116e
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-11-02T03:07:16.399Z
+last_audited: 2026-11-12T07:28:28.188Z
 ---
 
 # plan.ts
 
 **Path:** `infra/lambda/plan/plan.ts`
-**Lines:** 454
+**Lines:** 527
 **Language:** TypeScript
 
 ## Exports
@@ -21,6 +21,7 @@ last_audited: 2026-11-02T03:07:16.399Z
 | `parsePlanQuery` | function | `(params: Record<string, string \| undefined> \| null): ParseResult` |
 | `candidateRoutes` | function | `(routes: string[], location: { lat: number; lon: number }): string[]` |
 | `hasSailingSpace` | function | `(terminals: TerminalSailingSpace[] \| undefined, routeId: string): boolean` |
+| `buildTimetable` | function | `(query: PlanQuery, date: string, schedules: Record<string, ScheduledSailing[] \| undefined>, now: Date): PlanResponse` |
 | `buildPlan` | function | `(query: PlanQuery, inputs: PlanInputs, now: Date): PlanResponse` |
 | `departingTerminals` | function | `(routes: string[]): number[]` |
 | `TERMINALS` | const | `Record<
@@ -44,6 +45,7 @@ last_audited: 2026-11-02T03:07:16.399Z
 
 - **`candidateRoutes`** — Routes to plan against. A terminal pair is one crossing; you're on whichever
 - **`hasSailingSpace`** — True when WSF's sailing-space feed lists departures for this route.
+- **`buildTimetable`** — One day's timetable (`date=`), for planning ahead: every sailing that day, on
 - **`departingTerminals`** — WSF terminals whose wait notes + bulletins the query needs.
 - **`PlanInputs`** — Raw inputs the handler gathered. Per-terminal maps are keyed by WSF terminal id.
 - **`ScheduledSailing`** — One row of WSF's schedule `Times` (the fields we use).

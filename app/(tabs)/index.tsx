@@ -4,8 +4,9 @@ import {
   ScrollView,
   RefreshControl,
   Animated,
+  ActivityIndicator,
 } from "react-native";
-import { Text, Card, ActivityIndicator } from "react-native-paper";
+import { Text, Card } from "react-native-paper";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useState, useCallback, useMemo, useRef, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";

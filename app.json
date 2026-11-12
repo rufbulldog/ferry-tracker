@@ -2,7 +2,7 @@
   "expo": {
     "name": "Ferry Tracker",
     "slug": "ferry-tracker",
-    "version": "1.11.2",
+    "version": "1.12.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -45,7 +45,8 @@
         "expo-splash-screen",
         {
           "image": "./assets/splash-icon.png",
-          "resizeMode": "cover",
+          "resizeMode": "contain",
+          "imageWidth": 200,
           "backgroundColor": "#F15911"
         }
       ],
@@ -63,7 +64,7 @@
       }
     },
     "owner": "rufbulldog",
-    "runtimeVersion": "1.11.1",
+    "runtimeVersion": "1.12.0",
     "updates": {
       "url": "https://u.expo.dev/db0629f9-b086-40d2-8c1c-619c3c0e8e3e"
     }

@@ -177,7 +177,7 @@ export default function TimerScreen() {
             <View style={styles.numbersRow}>
               <View style={styles.numberCol}>
                 <Text style={[styles.numberLabel, { color: theme.colors.textMuted }]}>TYPICAL</Text>
-                <Text style={[styles.bigNumber, { color: typical !== null ? theme.colors.text : theme.colors.textMuted }]}>
+                <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[styles.bigNumber, { color: typical !== null ? theme.colors.text : theme.colors.textMuted }]}>
                   {typical !== null ? formatClock(typical) : '—'}
                   {typical !== null && <Text style={[styles.bigUnit, { color: theme.colors.textMuted }]}> min</Text>}
                 </Text>
@@ -187,7 +187,7 @@ export default function TimerScreen() {
               </View>
               <View style={styles.numberCol}>
                 <Text style={[styles.numberLabel, { color: theme.colors.textMuted }]}>LAST</Text>
-                <Text style={[styles.bigNumber, { color: theme.colors.textMuted }]}>
+                <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[styles.bigNumber, { color: theme.colors.textMuted }]}>
                   {stats.last ? formatClock(stats.last.durationSeconds) : '—'}
                   {stats.last && <Text style={[styles.bigUnit, { color: theme.colors.textMuted }]}> min</Text>}
                 </Text>
@@ -200,7 +200,7 @@ export default function TimerScreen() {
             <View style={styles.numbersRow}>
               <View style={styles.numberCol}>
                 <Text style={[styles.numberLabel, { color: theme.colors.textMuted }]}>{timer.isRunning ? 'ELAPSED' : 'STOPPED AT'}</Text>
-                <Text style={[styles.bigNumber, { color: theme.colors.text }]}>{formatClock(timer.elapsedSeconds)}</Text>
+                <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[styles.bigNumber, { color: theme.colors.text }]}>{formatClock(timer.elapsedSeconds)}</Text>
                 <Text style={[styles.numberSub, { color: theme.colors.textMuted }]}>{timer.isRunning ? 'Recording' : 'Paused'}</Text>
               </View>
               <View style={styles.numberCol}>
@@ -210,7 +210,7 @@ export default function TimerScreen() {
                     <Text style={[styles.numberLabel, { color: theme.colors.textMuted }]}>
                       {timer.isPaused ? 'VS TYPICAL' : over ? 'OVER TYPICAL' : 'TO TYPICAL'}
                     </Text>
-                    <Text style={[styles.bigNumber, { color: over ? theme.colors.warning : theme.colors.success }]}>
+                    <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[styles.bigNumber, { color: over ? theme.colors.warning : theme.colors.success }]}>
                       {timer.isPaused ? (over ? '+' : '−') : over ? '+' : ''}{formatClock(Math.abs(pace.remainingSeconds))}
                     </Text>
                     <Text style={[styles.numberSub, { color: theme.colors.textMuted }]}>
@@ -220,7 +220,7 @@ export default function TimerScreen() {
                 ) : (
                   <>
                     <Text style={[styles.numberLabel, { color: theme.colors.textMuted }]}>FIRST RIDE</Text>
-                    <Text style={[styles.bigNumber, { color: theme.colors.textMuted }]}>—</Text>
+                    <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[styles.bigNumber, { color: theme.colors.textMuted }]}>—</Text>
                     <Text style={[styles.numberSub, { color: theme.colors.textMuted }]}>sets your typical</Text>
                   </>
                 )}

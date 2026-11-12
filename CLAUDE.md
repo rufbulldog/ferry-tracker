@@ -120,6 +120,17 @@ There is no equivalent of kamilche-cabin's `deploy-sam.sh` wrapper here. CDK dep
   tapping one pushes a `CPInformationTemplate` (spots, leave by, departs, lands, boat) that refreshes with
   each snapshot. Every tappable `CPListItem` handler must call `completion()` or CarPlay spins forever.
 
+## Vessels tab
+
+`app/(tabs)/vessels.tsx` (between Ferry and Trends), pure logic in `src/utils/vesselTracker.ts`. Top half is Apple
+Maps via `react-native-maps` (no API key; native dep, so a full `eas build`, not OTA), bottom half lists boats.
+Shows only the boats on the route group selected on the Ferry tab (`useRoute().routeGroup`, filtered by WSF
+`OpRouteAbbrev`: sea-bi / ed-king / sea-br); the map fits that route's two terminals. Data is the existing
+`useVesselLocations` 5 s poll, no backend change. Each boat gets a colour + 3-letter code (`vesselCode`) shared
+by its map badge and list row; colours come from `themeVesselPalette` (pillText / text / textMuted, not
+`primary`, which is dark on some themes) with `readableOn` for badge text. Tapping a row or marker selects it
+(per route). Boats within ~1.5 km stack their badges (`stackSlots`). The Send ETA FAB is hidden on `/vessels`.
+
 ## Things to remember
 
 - **iOS-only by default.** Don't suggest `eas submit android` unless the user has explicitly confirmed Google Play Console + service account JSON are configured.
@@ -128,3 +139,5 @@ There is no equivalent of kamilche-cabin's `deploy-sam.sh` wrapper here. CDK dep
 - **Jest is wired up.** The app has a `src`-scoped Jest config (`jest.config.js` + `tsconfig.jest.json`) — run `npm test` from the repo root. The CDK backend has its own suite under `infra/` (`cd infra && npm test`). Run both before a ship.
 - **Lint is split.** The app is linted from the repo root (`npm run lint`, scoped to `app src`) via the shared `@rufbulldog/eslint-config`. The CDK backend has its own standalone `typescript-eslint` setup — run `cd infra && npm run lint`. The two configs are independent; the shared Expo config does not cover `infra/`.
 - **Versioning.** The Settings screen shows the **native** version + build number — `Application.nativeApplicationVersion (nativeBuildVersion)` from `expo-application` (`app/(tabs)/settings.tsx`), so the label matches App Store Connect / TestFlight exactly and never drifts when an OTA lands on a build. `app.json` `expo.version` is still the source the build is stamped from, and `/ship` bumps it every deploy (patch by default; decided in pre-flight). `runtimeVersion` is normally **pinned** and decoupled from `version` so OTA ships can bump the version freely without orphaning updates — it only moves on a native rebuild, to the new version. Never bump `runtimeVersion` on an OTA-only ship.
+- **Spinners.** Use React Native's own `ActivityIndicator`, not react-native-paper's. Paper's renders as two separated arcs on RN 0.86 (looks like two spinners). The Ferry tab and planner use the native one.
+- **Splash.** `assets/splash-icon.png` is a transparent 1024² boat cut-out. SDK 57 draws the splash image as a centered logo, so the `expo-splash-screen` plugin uses `resizeMode: "contain"`, `imageWidth: 200`, background `#F15911`. Don't swap in a full-screen image.

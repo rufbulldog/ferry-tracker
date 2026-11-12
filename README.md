@@ -4,14 +4,12 @@ A React Native app for tracking Washington State Ferries in real-time. Shows upc
 
 ## System Architecture
 
-A serverless AWS backend (CDK) sits behind a single Expo codebase that ships to iOS, Android, and web. A scheduled collector continuously captures sailing data, while a proxy keeps the WSF API key server-side and solves CORS. Personalized "leave-by" times come from a trimmed-mean model over each user's own recorded crossings.
+A serverless AWS backend (CDK) sits behind an Expo (SDK 57) iOS app, distributed through TestFlight. A scheduled collector continuously captures sailing data, while a proxy keeps the WSF API key server-side and solves CORS. Personalized "leave-by" times come from a trimmed-mean model over each user's own recorded crossings.
 
 ```mermaid
 flowchart TD
-    subgraph Clients["Client — one Expo codebase"]
-        iOS["iOS"]
-        Android["Android"]
-        Web["Web"]
+    subgraph Clients["Client — Expo iOS app"]
+        iOS["iPhone · Live Activity · CarPlay"]
     end
 
     Clients -->|HTTPS| APIGW["API Gateway · REST"]
@@ -43,7 +41,7 @@ The old Time and Leave tabs, combined into one Next Sailing card.
 - **Bike/walk vs. car departure timing** - walk-ons and bikes board the ferry's own departure; as a car, the card calls out the sailing you're actually likely to board (and the extra wait) when the boat you'd otherwise catch is expected to fill
 - **Arrival time** - "Home by" / "At office by" in the card footer, computed from the sailing the leave-by plan targets: planned departure + typical crossing + your recorded far-side bike time (Kingston/Edmonds routes not supported)
 - **Inbound boat** - "Boat docks h:mm · in Nm" in the card footer while the assigned vessel is on its way
-- **Send ETA** - inline button under the card (floating on other tabs); its ETA follows the boat you're on, including through the loading→departed transition
+- **Send ETA** - inline button under the card (floating on other tabs, except Vessels); its ETA follows the boat you're on, including through the loading→departed transition
 - **How leave-by is worked out** - tap the ⓘ on the card's Leave label to expand the travel, buffer, delay and arrival inputs
 - **Camera viewer** - flip the card to see terminal webcam feeds (WSDOT cameras)
 - **Estimated departure times** - a unified departure model feeds the same effective time + delay to the card header and the leave-by plan, so they can't disagree
@@ -54,6 +52,13 @@ The old Time and Leave tabs, combined into one Next Sailing card.
 - **Best from here** - a compact banner under the card (when driving or away from the commute) naming the terminal + sailing to make from your live location; tap to expand, broadcast button mirrors it to the Lock Screen
 - **Auto-refresh** - vessel data updates every 5 seconds, terminal data every 10 seconds; countdowns tick every minute
 - **Pull-to-refresh** - manual refresh for all data
+
+### Vessels Tab
+- **Live map** - Apple Maps (`react-native-maps`, no API key) fit to the selected route's two terminals, with a colour-coded 3-letter badge per boat
+- **Route-scoped** - shows only the boats on the route group selected on the Ferry tab
+- **Boat list** - underway: from → to, left vs scheduled departure, delay band, crossing progress track and docks ETA; docked: next departure; idle: no sailing
+- **Selection** - tap a row or marker to outline the pair and pan the map; boats close together stack their badges
+- **Data** - the same 5-second vessel poll as the Ferry tab; no backend of its own
 
 ### Trends Tab
 - **Sailing hero card** - opens on the Ferry tab's next boat (tap any sailing to switch): typical delay, on-time rate (within 3 min), typical car-deck fullness meter and crossing time. Same trimmed-mean typicals the Ferry tab falls back on.
@@ -208,15 +213,16 @@ The app supports 15 team color themes that apply across all screens. Each theme 
 
 ## Tech Stack
 
-- **React Native** + **Expo** (SDK 54)
+- **React Native** 0.86 + **Expo** (SDK 57), iOS only
 - **TypeScript**
 - **TanStack Query** (React Query) for data fetching and caching
 - **React Native Paper** for UI components
 - **Expo Router** for tab navigation
 - **Expo Location** for GPS-based route selection
+- **react-native-maps** for the Vessels tab map (Apple Maps on iOS)
 - **react-native-gifted-charts** for trend visualizations
 - **AWS CDK** for backend infrastructure (API Gateway, Lambda, DynamoDB)
-- **EAS Build** for native iOS/Android builds
+- **EAS Build / Submit / Update** for TestFlight builds and OTA updates
 
 ## Project Structure
 
@@ -228,6 +234,7 @@ ferry-app/
 │   └── (tabs)/
 │       ├── _layout.tsx           # Tab navigator with route selector header
 │       ├── index.tsx             # Ferry screen (next sailing, leave-by plan, car meter)
+│       ├── vessels.tsx           # Vessels map + boat list for the selected route
 │       ├── trends.tsx            # Trends/analytics screen
 │       ├── timer.tsx             # Transit timer screen
 │       └── settings.tsx          # Settings + theme selection
@@ -290,6 +297,7 @@ ferry-app/
 │       ├── sailingStats.ts      # Per-sailing delay/on-time/capacity stats + reliability grid (Trends)
 │       ├── tabBarColors.ts       # Tab-bar active/inactive tint derivation (contrast-checked per theme)
 │       ├── themes.ts             # Theme definitions (15 themes)
+│       ├── vesselTracker.ts      # Pure vessel-tab logic (route filter, codes/colours, crossing progress, badge stacking)
 │       ├── time.ts               # Date parsing and formatting
 │       ├── timerLegs.ts         # Timer leg definitions, per-leg stats, pace + on-pace sailing (Timer)
 │       ├── transitConfig.ts      # Shared travel-time defaults + route→transit-segment map (Leave card + Planner)
@@ -386,31 +394,27 @@ The backend runs on AWS (CDK-managed):
 
 ### Prerequisites
 - Node.js 18+
-- Expo CLI: `npm install -g expo-cli`
-- iOS Simulator (Xcode) or Android Emulator (Android Studio)
+- Xcode with an iOS simulator (the app uses custom native modules, so it needs a dev build, not Expo Go)
 
 ### Setup
 ```bash
 cd ferry-app
 npm install
 
-# Create .env file with your WSF API key
-echo "EXPO_PUBLIC_WSF_API_KEY=your_key_here" > .env
+# Point the app at the backend (the WSF API key lives server-side in the proxy Lambda)
+echo "EXPO_PUBLIC_API_URL=https://your-api-id.execute-api.us-west-2.amazonaws.com/prod" > .env
 ```
 
 ### Development
 ```bash
-# Start Expo dev server
-npx expo start
+# Build the dev client and launch it in the iOS simulator (first run, or after native changes)
+npm run ios
 
-# Then press:
-# i - Open iOS Simulator
-# a - Open Android Emulator
-# w - Open in web browser (has CORS issues)
+# Afterwards, for JS-only iteration
+npm start
 ```
 
-### Web Note
-The WSF API doesn't support CORS, so web browser testing won't work locally. Use iOS Simulator, Android Emulator, or Expo Go on a physical device.
+The app is mobile-only: `app.json` configures the Expo web bundler, but the app isn't meant to run in a browser.
 
 ## Building & Deployment
 
@@ -428,20 +432,20 @@ After deployment, copy the API URL from the output and add it to your `.env` fil
 # Login to Expo
 eas login
 
-# Build for iOS (installable via QR code)
-eas build --profile preview --platform ios
-
-# Build for Android
-eas build --profile preview --platform android
+# Production build, submitted to TestFlight
+eas build --profile production --platform ios --auto-submit
 ```
+
+Releases normally go through the `/ship` workflow (see CLAUDE.md), which picks an OTA update or a full rebuild
+from the diff.
 
 ## Configuration
 
-Get a free WSF API key at: https://wsdot.wa.gov/traffic/api/
+Get a free WSF API key at https://wsdot.wa.gov/traffic/api/ and give it to the backend (the proxy Lambda
+injects it; it never ships in the app).
 
 Add to `.env`:
 ```
-EXPO_PUBLIC_WSF_API_KEY=your-key-here
 EXPO_PUBLIC_API_URL=https://your-api-id.execute-api.us-west-2.amazonaws.com/prod
 EXPO_APPLE_ID=your-apple-id@example.com   # required for eas submit
 ```

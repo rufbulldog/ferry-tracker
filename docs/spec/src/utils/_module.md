@@ -2,17 +2,17 @@
 type: l2-module
 spec_version: 1
 path: src/utils
-file_count: 27
-total_lines: 3242
+file_count: 28
+total_lines: 3478
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-11-03T07:59:21.948Z
+last_audited: 2026-11-12T07:28:28.259Z
 ---
 
 # src/utils — Module Spec
 
 **Folder:** `src/utils`
-**Files:** 27 · **Lines:** 3242
+**Files:** 28 · **Lines:** 3478
 
 ## File inventory
 
@@ -45,6 +45,7 @@ last_audited: 2026-11-03T07:59:21.948Z
 | [`transitStats.ts`](./transitStats.md) | 37 |  |
 | [`typicalConditions.ts`](./typicalConditions.md) | 68 |  |
 | [`typicalCrossing.ts`](./typicalCrossing.md) | 47 |  |
+| [`vesselTracker.ts`](./vesselTracker.md) | 236 | Theme-driven vessel colors. A route shows 1–3 boats, so three is enough: |
 
 ## Public surface
 
@@ -119,8 +120,9 @@ Files in this folder imported from elsewhere:
   - `src/hooks/useBestSailing.ts`
 - `planEstimate.ts` — used by 1 file
   - `app/planner.tsx`
-- `routeGroups.ts` — used by 7 files
+- `routeGroups.ts` — used by 8 files
   - `app/(tabs)/settings.tsx`
+  - `app/(tabs)/vessels.tsx`
   - `infra/lambda/plan/plan.ts`
   - `src/components/BestSailingCard.tsx`
   - `src/components/RouteSelector.tsx`
@@ -131,13 +133,15 @@ Files in this folder imported from elsewhere:
   - `app/(tabs)/trends.tsx`
 - `tabBarColors.ts` — used by 1 file
   - `app/(tabs)/_layout.tsx`
-- `themes.ts` — used by 3 files
+- `themes.ts` — used by 4 files
   - `app/(tabs)/settings.tsx`
   - `app/(tabs)/trends.tsx`
+  - `app/(tabs)/vessels.tsx`
   - `src/context/ThemeContext.tsx`
-- `time.ts` — used by 14 files
+- `time.ts` — used by 15 files
   - `app/(tabs)/index.tsx`
   - `app/(tabs)/timer.tsx`
+  - `app/(tabs)/vessels.tsx`
   - `app/planner.tsx`
   - `infra/lambda/plan/plan.ts`
   - `src/components/BestSailingCard.tsx`
@@ -167,6 +171,8 @@ Files in this folder imported from elsewhere:
   - `src/hooks/useRecommendation.ts`
 - `typicalCrossing.ts` — used by 1 file
   - `app/(tabs)/trends.tsx`
+- `vesselTracker.ts` — used by 1 file
+  - `app/(tabs)/vessels.tsx`
 
 ## Internal-only files
 
