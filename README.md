@@ -436,7 +436,7 @@ eas login
 eas build --profile production --platform ios --auto-submit
 ```
 
-Releases normally go through the `/ship` workflow (see CLAUDE.md), which picks an OTA update or a full rebuild
+Releases normally go through the `/ship-it` workflow (see CLAUDE.md), which picks an OTA update or a full rebuild
 from the diff.
 
 ## Configuration
