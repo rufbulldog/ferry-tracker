@@ -1,6 +1,6 @@
 # Ship profile — ferry-app
 
-Read by the global `/ship` skill (`dev-utils/claude-global/skills/ship`). Shared steps live there;
+Read by the global `/ship-it` skill (`dev-utils/claude-global/skills/ship-it`). Shared steps live there;
 this file holds only what's specific to ferry-app.
 
 ## Repo
