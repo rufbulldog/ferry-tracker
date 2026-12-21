@@ -2,10 +2,10 @@
 type: l1-file
 spec_version: 1
 source: src/components/BestSailingCard.tsx
-content_sha: 9a4059e5d51028aaf52fe6d3451b6f183c4e569b8b07c0397fa3c770e0fa5158
+content_sha: 96c71519910f490b2f8a8299f0fe47ad4e64d27e831e38177d5d995092493d53
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-11-02T08:06:25.416Z
+last_audited: 2026-12-21T02:00:12.462Z
 ---
 
 # BestSailingCard.tsx

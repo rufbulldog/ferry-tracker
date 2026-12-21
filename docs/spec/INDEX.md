@@ -1,7 +1,7 @@
 ---
 type: index
 spec_version: 1
-generated_at: 2026-11-12T07:28:28.265Z
+generated_at: 2026-12-21T02:02:45.602Z
 ---
 
 # Spec catalog
@@ -49,6 +49,7 @@ One per source folder. Lists files + public surface + internal-only files.
 - [`src/context/`](src/context/_module.md)
 - [`src/hooks/`](src/hooks/_module.md)
 - [`src/store/`](src/store/_module.md)
+- [`src/theme/`](src/theme/_module.md)
 - [`src/types/`](src/types/_module.md)
 - [`src/utils/`](src/utils/_module.md)
 

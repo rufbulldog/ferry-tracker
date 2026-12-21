@@ -37,7 +37,8 @@
         "EXPO_PUBLIC_API_URL": "https://yv8hqe5rgc.execute-api.us-west-2.amazonaws.com/prod"
       },
       "ios": {
-        "autoIncrement": true
+        "autoIncrement": true,
+        "image": "latest"
       },
       "android": {
         "buildType": "apk"

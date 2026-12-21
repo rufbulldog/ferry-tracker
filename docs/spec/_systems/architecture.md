@@ -3,10 +3,10 @@ type: l3-system
 spec_version: 1
 name: architecture
 discovered_from: code-graph + repo config
-resource_count: 17
+resource_count: 18
 extractor_version: 1.0.2
 renderer_version: 1.0.2
-last_audited: 2026-11-12T07:28:28.260Z
+last_audited: 2026-12-21T02:00:12.784Z
 ---
 
 # Architecture overview — System Spec
@@ -15,7 +15,7 @@ Repo-level view of how the source folders depend on each other, aggregated from 
 
 ## Module dependency graph
 
-Folders that import across folder boundaries (13 of 17). Self-contained folders are listed below.
+Folders that import across folder boundaries (14 of 18). Self-contained folders are listed below.
 
 ```mermaid
 flowchart LR
@@ -30,6 +30,7 @@ flowchart LR
   n_src_context["src/context"]
   n_src_hooks["src/hooks"]
   n_src_store["src/store"]
+  n_src_theme["src/theme"]
   n_src_types["src/types"]
   n_src_utils["src/utils"]
   n_app --> n_src_components
@@ -57,6 +58,7 @@ flowchart LR
   n_src_components --> n_src_utils
   n_src_context --> n_modules_ferry_live
   n_src_context --> n_src_hooks
+  n_src_context --> n_src_theme
   n_src_context --> n_src_utils
   n_src_hooks --> n_modules_ferry_live
   n_src_hooks --> n_src_api
@@ -69,6 +71,7 @@ flowchart LR
   n_src_utils --> n_modules_ferry_live
   n_src_utils --> n_src_api
   n_src_utils --> n_src_store
+  n_src_utils --> n_src_theme
   n_src_utils --> n_src_types
 ```
 

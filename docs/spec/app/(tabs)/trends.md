@@ -2,10 +2,10 @@
 type: l1-file
 spec_version: 1
 source: app/(tabs)/trends.tsx
-content_sha: 1bad23b5a2106e7a0054e465788c234ebf7db17e96f1c200baed3aed8ebbfcc3
+content_sha: fafa60e1622145b0ba06d03546599a38461bfaa6a6574196299dcdc93864cfce
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-11-01T06:16:16.436Z
+last_audited: 2026-12-21T02:00:12.358Z
 ---
 
 # trends.tsx

@@ -2,10 +2,10 @@
 type: l1-file
 spec_version: 1
 source: src/components/MonthCalendar.tsx
-content_sha: ff3361a759bb5fded1c629dc8b7a5797479bb43252e9e425f08a21fb77ef788c
+content_sha: 78d6303aed86401df332b56c2c93d7ecebe4b960384d2acf52c512928402529c
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-08-02T05:28:25.658Z
+last_audited: 2026-12-21T02:00:12.472Z
 ---
 
 # MonthCalendar.tsx

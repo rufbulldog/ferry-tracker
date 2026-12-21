@@ -234,7 +234,7 @@ function RoutesSection({ theme }: { theme: Theme }) {
               value={on}
               onValueChange={(value) => setGroupEnabled(group, value)}
               disabled={isLast}
-              trackColor={{ true: theme.colors.primary }}
+              trackColor={{ true: theme.colors.primary500 }}
               accessibilityLabel={`Use ${ROUTE_GROUPS[group].label}`}
               accessibilityHint={isLast ? 'At least one route must stay on' : undefined}
             />
