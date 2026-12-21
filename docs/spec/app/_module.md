@@ -6,7 +6,7 @@ file_count: 2
 total_lines: 364
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-11-12T07:28:28.258Z
+last_audited: 2026-12-21T02:00:12.781Z
 ---
 
 # app — Module Spec

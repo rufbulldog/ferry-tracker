@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: src/context/ThemeContext.tsx
-content_sha: 5b11727011b99f7ff4c2285df04baf3fd22e69585fdd909f05feb78813b5a641
+content_sha: 6496a68bb7e1ae392cf25fdc15ea9866e8d882c6858d6c8a182e77bf4e1bf41d
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-06-23T02:13:37.655Z
+last_audited: 2026-12-21T02:00:12.488Z
 ---
 
 # ThemeContext.tsx
 
 **Path:** `src/context/ThemeContext.tsx`
-**Lines:** 51
+**Lines:** 57
 **Language:** TypeScript (TSX)
 
 ## Exports
@@ -24,7 +24,8 @@ last_audited: 2026-06-23T02:13:37.655Z
 ## Imports
 
 **Internal:**
-- `../utils/themes` (`ThemeName`, `Theme`, `themes`, `DEFAULT_THEME`, `getTheme`)
+- `../theme/palettes.generated` (`useColorMode`)
+- `../utils/themes` (`ThemeName`, `Theme`, `Mode`, `DEFAULT_THEME`, `getTheme`, `resolveThemeId`)
 
 **External:**
 - `@react-native-async-storage/async-storage` (`default as AsyncStorage`)

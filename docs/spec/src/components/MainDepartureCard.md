@@ -2,10 +2,10 @@
 type: l1-file
 spec_version: 1
 source: src/components/MainDepartureCard.tsx
-content_sha: 8372e4032cb5939459861bc4684c7aa655348a2e84ef3e313d3335258f5f4b85
+content_sha: 342beae8c555404dbc9f7447f8c192b81bd00f3d5e7a43364a6e5f4da37b78fc
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-11-02T08:06:25.420Z
+last_audited: 2026-12-21T02:00:12.470Z
 ---
 
 # MainDepartureCard.tsx

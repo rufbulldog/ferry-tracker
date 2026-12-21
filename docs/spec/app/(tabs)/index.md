@@ -2,10 +2,10 @@
 type: l1-file
 spec_version: 1
 source: app/(tabs)/index.tsx
-content_sha: 0ddc47c1e44c7f43b51dfced458b4a195009d61c205f1a4107c91c633a019121
+content_sha: 7fec891d8690de0f06edefc28430bde662cc95be871e69d8fc28081a44cbbd56
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-11-12T07:28:28.168Z
+last_audited: 2026-12-21T02:00:12.348Z
 ---
 
 # index.tsx

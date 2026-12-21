@@ -1,41 +1,41 @@
 {
   "version": 2,
-  "generated_at": "2026-11-12T07:28:28.265Z",
+  "generated_at": "2026-12-21T02:02:45.602Z",
   "files": {
     "app/(tabs)/_layout.tsx": {
-      "content_sha256": "e82c1081a4035061c3086dd12e187e0e87b9a22c14c6e9fa7cd30b61c68f8ee0",
+      "content_sha256": "6a46390f845ecfc4c44ac1154e154aa98a0fc5d491027ed28666a1a351ac51a9",
       "spec_path": "docs/spec/app/(tabs)/_layout.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-12T07:28:28.160Z"
+      "last_audited": "2026-12-21T02:00:12.258Z"
     },
     "app/(tabs)/index.tsx": {
-      "content_sha256": "0ddc47c1e44c7f43b51dfced458b4a195009d61c205f1a4107c91c633a019121",
+      "content_sha256": "7fec891d8690de0f06edefc28430bde662cc95be871e69d8fc28081a44cbbd56",
       "spec_path": "docs/spec/app/(tabs)/index.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-12T07:28:28.168Z"
+      "last_audited": "2026-12-21T02:00:12.348Z"
     },
     "app/(tabs)/settings.tsx": {
-      "content_sha256": "57d36578cb6c8697a3625828450bf265bc3b23cea6bf6476c0f131e24af5f33a",
+      "content_sha256": "48a39c6b99ce826c1c13e3a062e413377610c2655b4e2bc24540c07181063ca1",
       "spec_path": "docs/spec/app/(tabs)/settings.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-02T03:07:16.383Z"
+      "last_audited": "2026-12-21T02:02:43.520Z"
     },
     "app/(tabs)/timer.tsx": {
-      "content_sha256": "8c84a09808c2538197d6bda8ea1151b73a2ac5b951ca6d9c643c7ee44082b9d6",
+      "content_sha256": "caf19cc6b9972b0a624bc01e4d7c425031fdaae79ba37e225a488a3d32e47539",
       "spec_path": "docs/spec/app/(tabs)/timer.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-12T07:28:28.174Z"
+      "last_audited": "2026-12-21T02:02:43.538Z"
     },
     "app/(tabs)/trends.tsx": {
-      "content_sha256": "1bad23b5a2106e7a0054e465788c234ebf7db17e96f1c200baed3aed8ebbfcc3",
+      "content_sha256": "fafa60e1622145b0ba06d03546599a38461bfaa6a6574196299dcdc93864cfce",
       "spec_path": "docs/spec/app/(tabs)/trends.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-01T06:16:16.436Z"
+      "last_audited": "2026-12-21T02:00:12.358Z"
     },
     "app/(tabs)/vessels.tsx": {
       "content_sha256": "4c90b60a4df57ef42dbac47aebbe7b64fc38f2cf175b4a76a43c69bb6e0895b4",
@@ -52,11 +52,11 @@
       "last_audited": "2026-11-02T03:07:13.242Z"
     },
     "app/planner.tsx": {
-      "content_sha256": "edf9c4429c19c7eef08318bd36dc817d4bd06acd6737ea850adbac4835a4e61f",
+      "content_sha256": "d4d9ed35880c66cde638811bfccbdaa69f44d6343b2064506aa2d15f598eae2c",
       "spec_path": "docs/spec/app/planner.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-12T07:28:28.178Z"
+      "last_audited": "2026-12-21T02:00:12.366Z"
     },
     "infra/bin/infra.ts": {
       "content_sha256": "957d0baf4f00f00f114d75e71f0fe3a7dc7658adb61dc5d8bdd6e7984ca74439",
@@ -178,11 +178,11 @@
       "last_audited": "2026-07-31T23:25:27.472Z"
     },
     "src/components/BestSailingCard.tsx": {
-      "content_sha256": "9a4059e5d51028aaf52fe6d3451b6f183c4e569b8b07c0397fa3c770e0fa5158",
+      "content_sha256": "96c71519910f490b2f8a8299f0fe47ad4e64d27e831e38177d5d995092493d53",
       "spec_path": "docs/spec/src/components/BestSailingCard.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-02T08:06:25.416Z"
+      "last_audited": "2026-12-21T02:00:12.462Z"
     },
     "src/components/CapacityBar.tsx": {
       "content_sha256": "3a1f9e6e54383628044073dd941765350dcd3678abbe568607fe3369c936ee95",
@@ -213,18 +213,18 @@
       "last_audited": "2026-10-31T07:21:21.471Z"
     },
     "src/components/DepartedStrip.tsx": {
-      "content_sha256": "63607f73c30cf4ee0e9d18e102619f0617fd489205d1d3bad3d47c21b645087f",
+      "content_sha256": "4f8a61149d9688e6e86951c1ea40e7248e13c08ba75ae678d4697d5217768c01",
       "spec_path": "docs/spec/src/components/DepartedStrip.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-02T08:06:25.419Z"
+      "last_audited": "2026-12-21T02:02:44.398Z"
     },
     "src/components/FerryCard.tsx": {
-      "content_sha256": "de1fe3e71bd377e62f7a5cb2951696b24dff302188317644dd992d3dc90928a2",
+      "content_sha256": "cf8e06064a3be2bd126a9f2b96f52694f8ab8269f067cb4df91aede6f35757c8",
       "spec_path": "docs/spec/src/components/FerryCard.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-07-31T23:25:27.474Z"
+      "last_audited": "2026-12-21T02:00:12.468Z"
     },
     "src/components/FerryProgressIndicator.tsx": {
       "content_sha256": "312701fc08d5321ce56efe39816ed4119e0d60ba791cb63207f9d042f48f8c8c",
@@ -241,32 +241,32 @@
       "last_audited": "2026-08-01T19:39:26.585Z"
     },
     "src/components/LiveActivityPill.tsx": {
-      "content_sha256": "d0875d1a559ba7fbc90a680d7558c3ce5e2c66c47654571108983329ec1cfb0e",
+      "content_sha256": "77b7a506e0344bb5820fe0db7da416a138ecd7c709ef35724193dcebc0f6d1a7",
       "spec_path": "docs/spec/src/components/LiveActivityPill.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-02T03:33:00.943Z"
+      "last_audited": "2026-12-21T02:00:12.469Z"
     },
     "src/components/MainDepartureCard.tsx": {
-      "content_sha256": "8372e4032cb5939459861bc4684c7aa655348a2e84ef3e313d3335258f5f4b85",
+      "content_sha256": "342beae8c555404dbc9f7447f8c192b81bd00f3d5e7a43364a6e5f4da37b78fc",
       "spec_path": "docs/spec/src/components/MainDepartureCard.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-02T08:06:25.420Z"
+      "last_audited": "2026-12-21T02:00:12.470Z"
     },
     "src/components/MonthCalendar.tsx": {
-      "content_sha256": "ff3361a759bb5fded1c629dc8b7a5797479bb43252e9e425f08a21fb77ef788c",
+      "content_sha256": "78d6303aed86401df332b56c2c93d7ecebe4b960384d2acf52c512928402529c",
       "spec_path": "docs/spec/src/components/MonthCalendar.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-08-02T05:28:25.658Z"
+      "last_audited": "2026-12-21T02:00:12.472Z"
     },
     "src/components/RouteSelector.tsx": {
-      "content_sha256": "f17c0aa24e2e9a9d66382e1a22f445692c826e8e7718f48dd564b0e6c29350e7",
+      "content_sha256": "3cc030d88d0120c020f995f9041e63f2a1318a736233ac95497028b501f34101",
       "spec_path": "docs/spec/src/components/RouteSelector.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-02T03:07:16.409Z"
+      "last_audited": "2026-12-21T02:00:12.473Z"
     },
     "src/context/BestSailingContext.tsx": {
       "content_sha256": "fbb43c7b7b622f41c255d58bd2215fd08b40b6d6e36beb9c8015bcc6a23bf2c1",
@@ -283,11 +283,11 @@
       "last_audited": "2026-11-02T03:07:16.410Z"
     },
     "src/context/ThemeContext.tsx": {
-      "content_sha256": "5b11727011b99f7ff4c2285df04baf3fd22e69585fdd909f05feb78813b5a641",
+      "content_sha256": "6496a68bb7e1ae392cf25fdc15ea9866e8d882c6858d6c8a182e77bf4e1bf41d",
       "spec_path": "docs/spec/src/context/ThemeContext.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-06-23T02:13:37.655Z"
+      "last_audited": "2026-12-21T02:00:12.488Z"
     },
     "src/hooks/useArrivalEta.ts": {
       "content_sha256": "6ad60ac140eef01621753465b01939eb2eee166b7756a4f4fe2eb0524e01a558",
@@ -428,6 +428,13 @@
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
       "last_audited": "2026-07-31T23:25:27.521Z"
+    },
+    "src/theme/palettes.generated.ts": {
+      "content_sha256": "3caac901c4b67cdbd3de7cf1f3e456be77d865fb661ef07f6be3c5c2cc355844",
+      "spec_path": "docs/spec/src/theme/palettes.generated.md",
+      "extractor_version": "1.1.0",
+      "renderer_version": "1.0.0",
+      "last_audited": "2026-12-21T02:00:12.691Z"
     },
     "src/types/location.ts": {
       "content_sha256": "14f6b870e20d6d3e9a134f46efb91c96e4be5d18e3ce932473801bf10cdf3324",
@@ -576,19 +583,12 @@
       "renderer_version": "1.0.0",
       "last_audited": "2026-11-01T06:16:16.510Z"
     },
-    "src/utils/tabBarColors.ts": {
-      "content_sha256": "a386b0793ce1ed6e42898545f56b6bc4a306b4a826eb3a82e28cfc275f521969",
-      "spec_path": "docs/spec/src/utils/tabBarColors.md",
-      "extractor_version": "1.1.0",
-      "renderer_version": "1.0.0",
-      "last_audited": "2026-10-30T06:46:27.754Z"
-    },
     "src/utils/themes.ts": {
-      "content_sha256": "a69ec20cde5f7b7c6a3e8d00757364b5b376df704374ee78c825922d2141927c",
+      "content_sha256": "fa6e799592d2ff0562679d023a03e04818d5e81af265564ed12d0604e1c72eed",
       "spec_path": "docs/spec/src/utils/themes.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-06-23T02:13:37.721Z"
+      "last_audited": "2026-12-21T02:00:12.775Z"
     },
     "src/utils/time.ts": {
       "content_sha256": "a117e1a270999359127885c958ae1dce0f0c1407a1a8f55f152008c0155288fd",
@@ -642,18 +642,18 @@
   },
   "modules": {
     "app": {
-      "input_hashes_sha256": "efc69c2e30a97e27d0d50519705aaa5710d3d381368d21fd80f9d528077c39bf",
+      "input_hashes_sha256": "3fb6398d5c88643e83151dafb0a10ad7c5dcdc6f283dfee345585ad02c73d31c",
       "spec_path": "docs/spec/app/_module.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-12T07:28:28.258Z"
+      "last_audited": "2026-12-21T02:00:12.781Z"
     },
     "app/(tabs)": {
-      "input_hashes_sha256": "dc7adaaeadf334a3506efebe205f3ee492c32d133f3092b14fa04bcfaf35cf85",
+      "input_hashes_sha256": "a2cce7b7490b6d09231e356f5f6a4c88377ded081934f45ba56baff9e2eac8ab",
       "spec_path": "docs/spec/app/(tabs)/_module.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-12T07:28:28.259Z"
+      "last_audited": "2026-12-21T02:02:45.583Z"
     },
     "infra/bin": {
       "input_hashes_sha256": "9c0e8b95a35bd301b1e81f9f1860b91a9fd467c03c07ff682546e0613def3df9",
@@ -719,18 +719,18 @@
       "last_audited": "2026-08-02T05:28:25.726Z"
     },
     "src/components": {
-      "input_hashes_sha256": "79c54a5849653976d159b2d944ed3dfc10beb8601fa34a70b5606245775a6659",
+      "input_hashes_sha256": "40668c0cf2b51544d91494a00d9bc2024fdc9f45fd0f4770aad58995ac3bdc8e",
       "spec_path": "docs/spec/src/components/_module.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-02T08:06:25.480Z"
+      "last_audited": "2026-12-21T02:02:45.588Z"
     },
     "src/context": {
-      "input_hashes_sha256": "c3b76c3c9864089a2c3117f29c480cd5778af3eed15b93e001400da350d9bf1e",
+      "input_hashes_sha256": "1bdeb525b4e39cfc630c19a9c5e9328a3fce821d0d9f6aacecb0adaab3f05f16",
       "spec_path": "docs/spec/src/context/_module.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-02T04:30:53.465Z"
+      "last_audited": "2026-12-21T02:00:12.782Z"
     },
     "src/hooks": {
       "input_hashes_sha256": "7954c9c1ffcf09a68df3c63541974157208f44d6103a121c3bf3ff58b2c5ae15",
@@ -746,6 +746,13 @@
       "renderer_version": "1.0.0",
       "last_audited": "2026-08-01T19:39:26.661Z"
     },
+    "src/theme": {
+      "input_hashes_sha256": "bdbfa8165b2dbb1f3e3e6f6853508c6bac14e56172b0f18113e2939823720e26",
+      "spec_path": "docs/spec/src/theme/_module.md",
+      "extractor_version": "1.0.0",
+      "renderer_version": "1.0.0",
+      "last_audited": "2026-12-21T02:00:12.783Z"
+    },
     "src/types": {
       "input_hashes_sha256": "55ed0d9f7fa6521fe6f43ec6e6a76806bb6c86c110ebf82792f2422358a7110f",
       "spec_path": "docs/spec/src/types/_module.md",
@@ -754,34 +761,34 @@
       "last_audited": "2026-09-14T02:10:09.350Z"
     },
     "src/utils": {
-      "input_hashes_sha256": "41320e15ec2de59f77c8521df138c7f915a94063bb2acf170cd14fdb87aee16c",
+      "input_hashes_sha256": "324ca9a447e68bab92fb4eedb7ac8f094520c5c1afeb6b1b1aa405c4bcdeac7e",
       "spec_path": "docs/spec/src/utils/_module.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-11-12T07:28:28.259Z"
+      "last_audited": "2026-12-21T02:00:12.783Z"
     }
   },
   "systems": {
     "architecture": {
-      "input_sha256": "7c11da9f7b07f131694c0e299f89de16459b4e46a924b921ec1b5eefaa688d40",
+      "input_sha256": "ea55bc91b9ff9f65501acb08a952d2425ff6b8043f5665f869730dc9813cd33e",
       "spec_path": "docs/spec/_systems/architecture.md",
       "extractor_version": "1.0.2",
       "renderer_version": "1.0.2",
-      "last_audited": "2026-11-12T07:28:28.264Z"
+      "last_audited": "2026-12-21T02:00:12.792Z"
     },
     "frontend-architecture": {
-      "input_sha256": "a8e18686c0e72313b03c1c3f81b04483b12ebe30ab5f24c760edc287dbda8d6c",
+      "input_sha256": "8cd4799d2895ecec1d42b233a181922361345c32f4140107ea1d4015a0e66466",
       "spec_path": "docs/spec/_systems/frontend-architecture.md",
       "extractor_version": "1.0.2",
       "renderer_version": "1.0.2",
-      "last_audited": "2026-11-03T07:59:21.953Z"
+      "last_audited": "2026-12-21T02:00:12.791Z"
     },
     "tech-stack": {
-      "input_sha256": "bce6f1ea890db91effb906a0173bc357fac85d1527914d8f62d064850094fb13",
+      "input_sha256": "0658c2899cf5f3d3d0475f9e7be68d52c6609af64df184201ebe96f28afc329c",
       "spec_path": "docs/spec/_systems/tech-stack.md",
       "extractor_version": "1.0.2",
       "renderer_version": "1.0.2",
-      "last_audited": "2026-06-28T18:29:47.375Z"
+      "last_audited": "2026-12-21T02:00:12.793Z"
     }
   }
 }

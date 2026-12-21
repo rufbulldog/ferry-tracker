@@ -81,6 +81,10 @@ There is no equivalent of kamilche-cabin's `deploy-sam.sh` wrapper here. CDK dep
 - `plugins/withPodDeploymentTarget.js` raises CocoaPods targets below iOS 15.1 (Xcode 27 rejects them).
 - **TypeScript 6** no longer auto-loads `@types/*`: `tsconfig.json` lists `"types": ["jest"]`
   (`tsconfig.jest.json` already did).
+- `eas.json` `build.production.ios.image` is `"latest"` (builds with the iOS 27 SDK). That SDK requires a
+  UIScene manifest or the app crashes at launch; `plugins/withCarPlay.js` writes it (phone + CarPlay
+  scenes), so do **not** add the shared `withSceneDelegate` plugin here.
+- `react-native-reanimated` and `react-native-worklets` are direct deps pinned to SDK 57 versions.
 - Splash config lives in the `expo-splash-screen` plugin (SDK 57 removed top-level `splash`,
   `newArchEnabled`, `android.edgeToEdgeEnabled`). `expo-font` is a direct dependency now
   (`@expo/vector-icons` requires it). `StyleSheet.absoluteFillObject` → `absoluteFill` (RN 0.85).
@@ -116,9 +120,16 @@ There is no equivalent of kamilche-cabin's `deploy-sam.sh` wrapper here. CDK dep
 - **CarPlay app** (Driving Task list screen, `modules/ferry-live/ios/FerryCarPlay.swift`): **on** since
   1.11.0. `plugins/withCarPlay.js` adds the scene manifest (phone + CarPlay scene delegates) and the
   Apple-managed `carplay-driving-task` entitlement, granted 2026-11-02 and enabled on
-  `com.ferrytracker.app`. `FERRY_CARPLAY=0` at prebuild builds without it. Rows lead with drive-up spots;
+  `com.ferrytracker.app`. `FERRY_CARPLAY=0` at prebuild builds without it, but then the app has **no UIScene
+  manifest** and crashes at launch with the iOS 27 SDK, so never ship that build. Rows lead with drive-up spots;
   tapping one pushes a `CPInformationTemplate` (spots, leave by, departs, lands, boat) that refreshes with
   each snapshot. Every tappable `CPListItem` handler must call `completion()` or CarPlay spins forever.
+
+## Themes
+
+Palettes come from the shared dev-utils themes package via the generated `src/theme/palettes.generated.ts`
+(`themes sync`, config in `themes.config.json`); never hand-edit it. The user picks a team in Settings and
+light/dark follows the phone (`ThemeContext` exposes `theme`, `mode`). Old saved theme ids migrate on launch.
 
 ## Vessels tab
 

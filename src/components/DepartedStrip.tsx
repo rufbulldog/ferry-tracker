@@ -85,7 +85,7 @@ export function DepartedStrip({
               backgroundColor:
                 capacityPercent !== null
                   ? capacityColor(capacityPercent)
-                  : theme.colors.primary,
+                  : theme.colors.primary500,
             },
           ]}
         />

@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: app/(tabs)/_layout.tsx
-content_sha: e82c1081a4035061c3086dd12e187e0e87b9a22c14c6e9fa7cd30b61c68f8ee0
+content_sha: 6a46390f845ecfc4c44ac1154e154aa98a0fc5d491027ed28666a1a351ac51a9
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-11-12T07:28:28.160Z
+last_audited: 2026-12-21T02:00:12.258Z
 ---
 
 # _layout.tsx
 
 **Path:** `app/(tabs)/_layout.tsx`
-**Lines:** 92
+**Lines:** 90
 **Language:** TypeScript (TSX)
 
 ## Exports
@@ -26,7 +26,6 @@ last_audited: 2026-11-12T07:28:28.160Z
 - `../../src/components/CheckInFAB` (`CheckInFAB`)
 - `../../src/components/RouteSelector` (`RouteSelector`)
 - `../../src/context/ThemeContext` (`useTheme`)
-- `../../src/utils/tabBarColors` (`tabBarColors`)
 
 **External:**
 - `@expo/vector-icons` (`Ionicons`)

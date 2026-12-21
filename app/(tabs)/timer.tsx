@@ -109,7 +109,7 @@ export default function TimerScreen() {
   const typical = stats.typicalSeconds;
   const pace = typical !== null ? paceAgainstTypical(timer.elapsedSeconds, typical) : null;
   const over = pace !== null && pace.remainingSeconds < 0;
-  const paceColor = over ? theme.colors.warning : theme.colors.primary;
+  const paceColor = over ? theme.colors.warning : theme.colors.primary500;
 
   const onPace = (() => {
     if (!timer.isRunning || !pace || !leg.catchesRoute || !departures) return null;

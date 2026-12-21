@@ -2,10 +2,10 @@
 type: l1-file
 spec_version: 1
 source: src/components/LiveActivityPill.tsx
-content_sha: d0875d1a559ba7fbc90a680d7558c3ce5e2c66c47654571108983329ec1cfb0e
+content_sha: 77b7a506e0344bb5820fe0db7da416a138ecd7c709ef35724193dcebc0f6d1a7
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-11-02T03:33:00.943Z
+last_audited: 2026-12-21T02:00:12.469Z
 ---
 
 # LiveActivityPill.tsx

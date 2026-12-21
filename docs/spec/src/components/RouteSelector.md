@@ -2,10 +2,10 @@
 type: l1-file
 spec_version: 1
 source: src/components/RouteSelector.tsx
-content_sha: f17c0aa24e2e9a9d66382e1a22f445692c826e8e7718f48dd564b0e6c29350e7
+content_sha: 3cc030d88d0120c020f995f9041e63f2a1318a736233ac95497028b501f34101
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-11-02T03:07:16.409Z
+last_audited: 2026-12-21T02:00:12.473Z
 ---
 
 # RouteSelector.tsx

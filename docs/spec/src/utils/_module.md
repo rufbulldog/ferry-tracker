@@ -2,17 +2,17 @@
 type: l2-module
 spec_version: 1
 path: src/utils
-file_count: 28
-total_lines: 3478
+file_count: 27
+total_lines: 3012
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-11-12T07:28:28.259Z
+last_audited: 2026-12-21T02:00:12.783Z
 ---
 
 # src/utils — Module Spec
 
 **Folder:** `src/utils`
-**Files:** 28 · **Lines:** 3478
+**Files:** 27 · **Lines:** 3012
 
 ## File inventory
 
@@ -37,8 +37,7 @@ last_audited: 2026-11-12T07:28:28.259Z
 | [`predictedDelay.ts`](./predictedDelay.md) | 98 |  |
 | [`routeGroups.ts`](./routeGroups.md) | 86 | The group + direction a route belongs to. |
 | [`sailingStats.ts`](./sailingStats.md) | 177 | Minutes after local midnight of a snapshot's scheduled departure. |
-| [`tabBarColors.ts`](./tabBarColors.md) | 76 |  |
-| [`themes.ts`](./themes.md) | 426 |  |
+| [`themes.ts`](./themes.md) | 36 | Any stored value (old ids, unknown, null) → a theme this app has. |
 | [`time.ts`](./time.md) | 56 |  |
 | [`timerLegs.ts`](./timerLegs.md) | 127 | Label for a saved record. Car home→ferry is shared by Bainbridge and Kingston. |
 | [`transitConfig.ts`](./transitConfig.md) | 59 |  |
@@ -131,8 +130,6 @@ Files in this folder imported from elsewhere:
   - `src/hooks/useLatestDeparture.ts`
 - `sailingStats.ts` — used by 1 file
   - `app/(tabs)/trends.tsx`
-- `tabBarColors.ts` — used by 1 file
-  - `app/(tabs)/_layout.tsx`
 - `themes.ts` — used by 4 files
   - `app/(tabs)/settings.tsx`
   - `app/(tabs)/trends.tsx`

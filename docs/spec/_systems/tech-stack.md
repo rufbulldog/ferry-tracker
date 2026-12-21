@@ -3,10 +3,10 @@ type: l3-system
 spec_version: 1
 name: tech-stack
 discovered_from: code-graph + repo config
-resource_count: 17
+resource_count: 18
 extractor_version: 1.0.2
 renderer_version: 1.0.2
-last_audited: 2026-06-28T18:29:47.371Z
+last_audited: 2026-12-21T02:00:12.784Z
 ---
 
 # Technology stack — System Spec
@@ -22,6 +22,9 @@ flowchart TB
     n_AWS_Lambda["AWS Lambda"]
     n_DynamoDB["DynamoDB"]
     n_EventBridge["EventBridge"]
+  end
+  subgraph n_cat_Animation["Animation"]
+    n_Reanimated["Reanimated"]
   end
   subgraph n_cat_Build_deploy["Build / deploy"]
     n_EAS_Expo_Application_Services["EAS (Expo Application Services)"]
@@ -62,6 +65,7 @@ flowchart TB
 
 | Technology | Category | Detected from |
 |---|---|---|
+| Reanimated | Animation | dep `react-native-reanimated` |
 | API Gateway | AWS service | import `aws-cdk-lib/aws-apigateway` |
 | AWS Lambda | AWS service | import `aws-cdk-lib/aws-lambda-nodejs`, import `aws-cdk-lib/aws-lambda` |
 | DynamoDB | AWS service | import `@aws-sdk/client-dynamodb`, import `@aws-sdk/lib-dynamodb`, import `aws-cdk-lib/aws-dynamodb` |
