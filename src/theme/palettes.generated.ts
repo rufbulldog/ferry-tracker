@@ -38,6 +38,8 @@ export interface Theme {
   id: ThemeId;
   label: string;
   logoUrl?: string;
+  /** Background for the logo when primary would hide it. Default: primary. */
+  logoBg?: string;
   swatch: [string, string];
   light: Palette;
   dark: Palette;
