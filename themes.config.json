@@ -1,0 +1,18 @@
+{
+  "themes": [
+    "beavers",
+    "blazers",
+    "storm",
+    "storm-thunder",
+    "seahawks",
+    "seahawks-gray",
+    "seahawks-rivalries",
+    "sounders",
+    "sounders-aqua",
+    "mariners",
+    "mariners-navy",
+    "kraken",
+    "kraken-navy"
+  ],
+  "default": "seahawks"
+}

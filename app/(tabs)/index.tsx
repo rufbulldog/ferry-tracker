@@ -388,13 +388,13 @@ export default function DepartScreen() {
         <RefreshControl
           refreshing={refreshing}
           onRefresh={onRefresh}
-          tintColor={theme.colors.primary}
+          tintColor={theme.colors.primary500}
         />
       }
     >
       {isLoading && !refreshing && (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={theme.colors.primary} />
+          <ActivityIndicator size="large" color={theme.colors.primary500} />
           <Text style={[styles.loadingText, { color: theme.colors.textMuted }]}>
             Loading ferry data...
           </Text>

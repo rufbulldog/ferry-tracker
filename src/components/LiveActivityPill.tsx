@@ -24,7 +24,7 @@ export function LiveActivityPill({ style }: { style?: ViewStyle }) {
       style={[
         styles.pill,
         {
-          borderColor: theme.colors.primary,
+          borderColor: theme.colors.primary500,
           backgroundColor: live.active ? theme.colors.primary : "transparent",
         },
         style,
@@ -33,12 +33,12 @@ export function LiveActivityPill({ style }: { style?: ViewStyle }) {
       <Ionicons
         name={live.active ? "radio" : "radio-outline"}
         size={13}
-        color={live.active ? theme.colors.cardBg : theme.colors.primary}
+        color={live.active ? theme.colors.onPrimary : theme.colors.primaryText}
       />
       <Text
         style={[
           styles.text,
-          { color: live.active ? theme.colors.cardBg : theme.colors.primary },
+          { color: live.active ? theme.colors.onPrimary : theme.colors.primaryText },
         ]}
       >
         {live.active

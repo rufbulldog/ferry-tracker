@@ -163,7 +163,7 @@ export default function TimerScreen() {
                       accessibilityLabel={v === 'bike' ? 'Bike' : 'Car'}
                       accessibilityState={{ selected: active }}
                     >
-                      <Ionicons name={v === 'bike' ? 'bicycle' : 'car'} size={18} color={active ? '#fff' : theme.colors.textMuted} />
+                      <Ionicons name={v === 'bike' ? 'bicycle' : 'car'} size={18} color={active ? theme.colors.onPrimary : theme.colors.textMuted} />
                     </TouchableOpacity>
                   );
                 })}
@@ -238,8 +238,8 @@ export default function TimerScreen() {
           {/* Controls */}
           {!isActive ? (
             <TouchableOpacity style={[styles.primaryButton, { backgroundColor: theme.colors.primary }]} onPress={timer.start}>
-              <Ionicons name="play" size={22} color="#fff" />
-              <Text style={styles.primaryButtonText}>Start</Text>
+              <Ionicons name="play" size={22} color={theme.colors.onPrimary} />
+              <Text style={[styles.primaryButtonText, { color: theme.colors.onPrimary }]}>Start</Text>
             </TouchableOpacity>
           ) : timer.isRunning ? (
             <View style={styles.buttonRow}>
@@ -304,8 +304,8 @@ export default function TimerScreen() {
                   setModalVisible(false);
                 }}
               >
-                <Text style={[styles.optionText, { color: legId === l.id ? theme.colors.primary : theme.colors.text }]}>{l.label}</Text>
-                {legId === l.id && <Ionicons name="checkmark" size={20} color={theme.colors.primary} />}
+                <Text style={[styles.optionText, { color: legId === l.id ? theme.colors.primaryText : theme.colors.text }]}>{l.label}</Text>
+                {legId === l.id && <Ionicons name="checkmark" size={20} color={theme.colors.primaryText} />}
               </TouchableOpacity>
             ))}
           </View>

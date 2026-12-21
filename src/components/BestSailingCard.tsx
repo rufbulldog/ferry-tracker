@@ -76,7 +76,7 @@ export function BestSailingCard() {
     <View
       style={[
         styles.container,
-        { backgroundColor: theme.colors.cardBg, borderColor: theme.colors.primary },
+        { backgroundColor: theme.colors.cardBg, borderColor: theme.colors.primary500 },
       ]}
     >
       <View style={styles.row}>
@@ -88,7 +88,7 @@ export function BestSailingCard() {
           accessibilityState={{ expanded: open }}
           accessibilityLabel={`Best from here: ${headline}. ${subline}`}
         >
-          <Ionicons name="navigate" size={16} color={theme.colors.primary} style={styles.icon} />
+          <Ionicons name="navigate" size={16} color={theme.colors.primaryText} style={styles.icon} />
           <View style={styles.content}>
             <Text
               style={[styles.headline, { color: urgent && !driveWins ? theme.colors.warning : theme.colors.text }]}
@@ -108,7 +108,7 @@ export function BestSailingCard() {
             style={[
               styles.liveButton,
               {
-                borderColor: theme.colors.primary,
+                borderColor: theme.colors.primary500,
                 backgroundColor: live.active ? theme.colors.primary : "transparent",
               },
             ]}
@@ -120,7 +120,7 @@ export function BestSailingCard() {
             <Ionicons
               name={live.active ? "radio" : "radio-outline"}
               size={16}
-              color={live.active ? theme.colors.cardBg : theme.colors.primary}
+              color={live.active ? theme.colors.onPrimary : theme.colors.primaryText}
             />
           </TouchableOpacity>
         )}
@@ -156,10 +156,10 @@ export function BestSailingCard() {
           {canSwitch && best && (
             <TouchableOpacity
               onPress={select}
-              style={[styles.switchButton, { borderColor: theme.colors.primary }]}
+              style={[styles.switchButton, { borderColor: theme.colors.primary500 }]}
               accessibilityRole="button"
             >
-              <Text style={[styles.switchText, { color: theme.colors.primary }]}>
+              <Text style={[styles.switchText, { color: theme.colors.primaryText }]}>
                 Show {ROUTES[best.route].label}
               </Text>
             </TouchableOpacity>

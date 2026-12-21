@@ -68,7 +68,7 @@ function Segmented<T extends string | number>({
             accessibilityRole="button"
             accessibilityState={{ selected: active }}
           >
-            <Text style={[styles.segmentText, { color: active ? '#fff' : theme.colors.textMuted }]}>{o.label}</Text>
+            <Text style={[styles.segmentText, { color: active ? theme.colors.onPrimary : theme.colors.textMuted }]}>{o.label}</Text>
           </TouchableOpacity>
         );
       })}
@@ -149,7 +149,7 @@ export default function TrendsScreen() {
   const canExpand = sailings.length > COLLAPSED_SAILINGS || grid.rows.length > COLLAPSED_SAILINGS;
   const expandToggle = canExpand && (
     <TouchableOpacity style={[styles.expand, { borderTopColor: theme.colors.hoverBg }]} onPress={() => setShowAll((v) => !v)}>
-      <Text style={[styles.expandText, { color: theme.colors.primary }]}>
+      <Text style={[styles.expandText, { color: theme.colors.primaryText }]}>
         {showAll ? 'Show sailings near yours' : `Show all ${Math.max(sailings.length, grid.rows.length)} sailings`}
       </Text>
     </TouchableOpacity>

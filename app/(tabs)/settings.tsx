@@ -20,7 +20,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../src/context/ThemeContext';
 import { useRoute } from '../../src/context/RouteContext';
 import { ALL_ROUTE_GROUPS, ROUTE_GROUPS } from '../../src/utils/routeGroups';
-import { themes, ThemeName, Theme, themeNames } from '../../src/utils/themes';
+import { Theme, themeNames, getTheme } from '../../src/utils/themes';
 import {
   getPersonalCoords,
   setPersonalCoords,
@@ -43,22 +43,18 @@ function getBuildInfo(): string {
 }
 
 interface ThemeSwatchProps {
-  themeId: ThemeName;
   theme: Theme;
   isSelected: boolean;
   onSelect: () => void;
 }
 
-function ThemeSwatch({ themeId, theme, isSelected, onSelect }: ThemeSwatchProps) {
-  const isLight = themeId.endsWith('-white');
-  const swatchBg = isLight ? '#FFFFFF' : theme.colors.primary;
+function ThemeSwatch({ theme, isSelected, onSelect }: ThemeSwatchProps) {
 
   return (
     <TouchableOpacity
       style={[
         styles.swatch,
-        { backgroundColor: swatchBg },
-        isLight && { borderWidth: 2, borderColor: theme.colors.primary },
+        { backgroundColor: theme.colors.primary },
         isSelected && [styles.swatchSelected, { borderColor: theme.colors.border }],
       ]}
       onPress={onSelect}
@@ -193,8 +189,8 @@ function PersonalLocationsSection({ theme }: { theme: Theme }) {
               style={styles.useCurrentBtn}
               activeOpacity={0.7}
             >
-              <Ionicons name="location" size={16} color={theme.colors.primary} />
-              <Text style={[styles.useCurrentText, { color: theme.colors.primary }]}>
+              <Ionicons name="location" size={16} color={theme.colors.primaryText} />
+              <Text style={[styles.useCurrentText, { color: theme.colors.primaryText }]}>
                 Use current location
               </Text>
             </TouchableOpacity>
@@ -208,7 +204,7 @@ function PersonalLocationsSection({ theme }: { theme: Theme }) {
         activeOpacity={0.8}
         style={[styles.saveBtn, { backgroundColor: theme.colors.primary, opacity: saving ? 0.6 : 1 }]}
       >
-        <Text style={styles.saveBtnText}>{saving ? 'Saving…' : 'Save locations'}</Text>
+        <Text style={[styles.saveBtnText, { color: theme.colors.onPrimary }]}>{saving ? 'Saving…' : 'Save locations'}</Text>
       </TouchableOpacity>
     </View>
   );
@@ -304,7 +300,7 @@ function CheckInContactSection({ theme }: { theme: Theme }) {
         activeOpacity={0.8}
         style={[styles.saveBtn, { backgroundColor: theme.colors.primary, opacity: saving ? 0.6 : 1 }]}
       >
-        <Text style={styles.saveBtnText}>{saving ? 'Saving…' : 'Save contact'}</Text>
+        <Text style={[styles.saveBtnText, { color: theme.colors.onPrimary }]}>{saving ? 'Saving…' : 'Save contact'}</Text>
       </TouchableOpacity>
     </View>
   );
@@ -312,7 +308,7 @@ function CheckInContactSection({ theme }: { theme: Theme }) {
 
 export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
-  const { themeName, theme, setTheme } = useTheme();
+  const { themeName, theme, mode, setTheme } = useTheme();
 
   return (
     <ScrollView
@@ -327,13 +323,15 @@ export default function SettingsScreen() {
         <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
           Theme
         </Text>
+        <Text style={[styles.infoText, { color: theme.colors.textMuted, marginBottom: 12 }]}>
+          Light or dark follows your phone's appearance setting.
+        </Text>
 
         <View style={styles.swatchGrid}>
           {themeNames.map((id) => (
             <ThemeSwatch
               key={id}
-              themeId={id}
-              theme={themes[id]}
+              theme={getTheme(id, mode)}
               isSelected={themeName === id}
               onSelect={() => setTheme(id)}
             />
