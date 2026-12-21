@@ -293,7 +293,7 @@ export function MainDepartureCard({
                       <Ionicons
                         name={v === 'bike' ? 'bicycle' : 'car'}
                         size={18}
-                        color={active ? '#fff' : theme.colors.textMuted}
+                        color={active ? theme.colors.onPrimary : theme.colors.textMuted}
                       />
                     </TouchableOpacity>
                   );

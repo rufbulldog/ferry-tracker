@@ -175,7 +175,7 @@ export function FerryCard({
   return (
     <Card style={[styles.compactCard, { backgroundColor: theme.colors.cardBg }, isCancelled && styles.cancelledCard]}>
       <Card.Content style={styles.compactContent}>
-        <Text variant="titleLarge" style={[styles.compactTime, { color: theme.colors.primary }, isCancelled && styles.cancelledText]}>
+        <Text variant="titleLarge" style={[styles.compactTime, { color: theme.colors.primaryText }, isCancelled && styles.cancelledText]}>
           {formatTime(scheduledDeparture)}
         </Text>
         <View style={styles.compactInfo}>

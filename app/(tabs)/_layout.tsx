@@ -4,7 +4,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { RouteSelector } from '../../src/components/RouteSelector';
 import { CheckInFAB } from '../../src/components/CheckInFAB';
 import { useTheme } from '../../src/context/ThemeContext';
-import { tabBarColors } from '../../src/utils/tabBarColors';
 
 function TabHeader() {
   return <RouteSelector />;
@@ -12,7 +11,6 @@ function TabHeader() {
 
 export default function TabLayout() {
   const { theme } = useTheme();
-  const tabColors = tabBarColors(theme);
   // The Ferry tab shows Send ETA inline under the sailing card.
   const pathname = usePathname();
 
@@ -21,8 +19,8 @@ export default function TabLayout() {
       <Tabs
         screenOptions={{
           headerShown: false,
-          tabBarActiveTintColor: tabColors.active,
-          tabBarInactiveTintColor: tabColors.inactive,
+          tabBarActiveTintColor: theme.colors.tint,
+          tabBarInactiveTintColor: theme.colors.tintInactive,
           tabBarStyle: {
             backgroundColor: theme.colors.cardBg,
             borderTopColor: theme.colors.border,

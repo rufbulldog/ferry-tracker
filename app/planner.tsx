@@ -79,7 +79,7 @@ export default function PlannerScreen() {
           onPress={() => setCalendarOpen(true)}
           activeOpacity={0.7}
         >
-          <Ionicons name="calendar-outline" size={16} color={theme.colors.primary} />
+          <Ionicons name="calendar-outline" size={16} color={theme.colors.primaryText} />
           <Text style={[styles.dateLabel, { color: theme.colors.text }]}>
             {isToday ? 'Today' : formatDayLabel(selectedDate)}
           </Text>
@@ -102,9 +102,9 @@ export default function PlannerScreen() {
               <Ionicons
                 name={v === 'bike' ? 'bicycle' : 'car'}
                 size={16}
-                color={vehicle === v ? '#fff' : theme.colors.textMuted}
+                color={vehicle === v ? theme.colors.onPrimary : theme.colors.textMuted}
               />
-              <Text style={[styles.vehicleText, { color: vehicle === v ? '#fff' : theme.colors.textMuted }]}>
+              <Text style={[styles.vehicleText, { color: vehicle === v ? theme.colors.onPrimary : theme.colors.textMuted }]}>
                 {v === 'bike' ? 'Bike / walk' : 'Car'}
               </Text>
             </TouchableOpacity>
@@ -116,7 +116,7 @@ export default function PlannerScreen() {
       <ScrollView contentContainerStyle={styles.listContent}>
         {isLoading && (
           <View style={styles.centerBox}>
-            <ActivityIndicator color={theme.colors.primary} />
+            <ActivityIndicator color={theme.colors.primary500} />
           </View>
         )}
         {error && (
@@ -146,7 +146,7 @@ export default function PlannerScreen() {
               <View style={styles.sailingRight}>
                 {est.available && est.leaveBy ? (
                   <>
-                    <Text style={[styles.leaveBy, { color: theme.colors.primary }]}>
+                    <Text style={[styles.leaveBy, { color: theme.colors.primaryText }]}>
                       Leave by {formatTime(est.leaveBy)}
                     </Text>
                     <Text style={[styles.leaveBySub, { color: theme.colors.textMuted }]}>

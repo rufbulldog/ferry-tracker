@@ -82,7 +82,7 @@ export function MonthCalendar({ selected, min, max, onSelect }: MonthCalendarPro
                     styles.dayText,
                     { color: disabled ? theme.colors.textMuted : theme.colors.text },
                     disabled && styles.dayDisabled,
-                    isSel && styles.daySelectedText,
+                    isSel && [styles.daySelectedText, { color: theme.colors.onPrimary }],
                   ]}
                 >
                   {d}

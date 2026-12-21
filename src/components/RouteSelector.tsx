@@ -29,7 +29,7 @@ export function RouteSelector() {
         disabled={enabledGroups.length < 2}
         activeOpacity={0.7}
       >
-        <Ionicons name="boat-outline" size={18} color={theme.colors.primary} />
+        <Ionicons name="boat-outline" size={18} color={theme.colors.primaryText} />
         <Text style={[styles.dropdownText, { color: theme.colors.text }]}>{ROUTE_GROUP_LABELS[routeGroup]}</Text>
         {enabledGroups.length > 1 && (
           <Ionicons name="chevron-down" size={16} color={theme.colors.textMuted} />
@@ -44,7 +44,7 @@ export function RouteSelector() {
         hitSlop={10}
         accessibilityLabel="Plan a future trip"
       >
-        <Ionicons name="calendar-outline" size={20} color={theme.colors.primary} />
+        <Ionicons name="calendar-outline" size={20} color={theme.colors.primaryText} />
       </TouchableOpacity>
 
       {/* Direction Toggle - Pill Buttons */}
@@ -61,7 +61,7 @@ export function RouteSelector() {
             style={[
               styles.directionText,
               { color: theme.colors.textMuted },
-              direction === 'outbound' && styles.directionTextActive,
+              direction === 'outbound' && [styles.directionTextActive, { color: theme.colors.onPrimary }],
             ]}
           >
             {directionLabels.outbound}
@@ -79,7 +79,7 @@ export function RouteSelector() {
             style={[
               styles.directionText,
               { color: theme.colors.textMuted },
-              direction === 'inbound' && styles.directionTextActive,
+              direction === 'inbound' && [styles.directionTextActive, { color: theme.colors.onPrimary }],
             ]}
           >
             {directionLabels.inbound}
@@ -103,11 +103,11 @@ export function RouteSelector() {
                 style={[styles.option, { borderBottomColor: theme.colors.border }, routeGroup === group && { backgroundColor: theme.colors.inputBg }]}
                 onPress={() => handleSelectRoute(group)}
               >
-                <Text style={[styles.optionText, { color: theme.colors.text }, routeGroup === group && { color: theme.colors.primary }]}>
+                <Text style={[styles.optionText, { color: theme.colors.text }, routeGroup === group && { color: theme.colors.primaryText }]}>
                   {ROUTE_GROUP_LABELS[group]}
                 </Text>
                 {routeGroup === group && (
-                  <Ionicons name="checkmark" size={20} color={theme.colors.primary} />
+                  <Ionicons name="checkmark" size={20} color={theme.colors.primaryText} />
                 )}
               </TouchableOpacity>
             ))}
