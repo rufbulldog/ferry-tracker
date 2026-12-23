@@ -3,22 +3,22 @@ type: l2-module
 spec_version: 1
 path: src/theme
 file_count: 1
-total_lines: 841
+total_lines: 1633
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-12-21T02:00:12.783Z
+last_audited: 2026-12-23T06:25:19.931Z
 ---
 
 # src/theme — Module Spec
 
 **Folder:** `src/theme`
-**Files:** 1 · **Lines:** 841
+**Files:** 1 · **Lines:** 1633
 
 ## File inventory
 
 | File | Lines | Purpose |
 |---|---|---|
-| [`palettes.generated.ts`](./palettes.generated.md) | 841 | Any stored value (old ids, unknown, null) → a theme this app has. |
+| [`palettes.generated.ts`](./palettes.generated.md) | 1633 | The theme as it looks on a date (the device's local month). Only seasonal theme… |
 
 ## Public surface
 

@@ -12,7 +12,8 @@
     "mariners",
     "mariners-navy",
     "kraken",
-    "kraken-navy"
+    "kraken-navy",
+    "holidays"
   ],
   "default": "seahawks"
 }

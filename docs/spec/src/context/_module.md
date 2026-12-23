@@ -3,16 +3,16 @@ type: l2-module
 spec_version: 1
 path: src/context
 file_count: 3
-total_lines: 293
+total_lines: 296
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-12-21T02:00:12.782Z
+last_audited: 2026-12-23T06:25:19.931Z
 ---
 
 # src/context — Module Spec
 
 **Folder:** `src/context`
-**Files:** 3 · **Lines:** 293
+**Files:** 3 · **Lines:** 296
 
 ## File inventory
 
@@ -20,7 +20,7 @@ last_audited: 2026-12-21T02:00:12.782Z
 |---|---|---|
 | [`BestSailingContext.tsx`](./BestSailingContext.md) | 110 | A plan for the Live Activity, and whether it's a drive (spots once under way). |
 | [`RouteContext.tsx`](./RouteContext.md) | 126 |  |
-| [`ThemeContext.tsx`](./ThemeContext.md) | 57 |  |
+| [`ThemeContext.tsx`](./ThemeContext.md) | 60 |  |
 
 ## Public surface
 

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-21T02:02:45.602Z",
+  "generated_at": "2026-12-23T06:26:29.559Z",
   "files": {
     "app/(tabs)/_layout.tsx": {
       "content_sha256": "6a46390f845ecfc4c44ac1154e154aa98a0fc5d491027ed28666a1a351ac51a9",
@@ -17,11 +17,11 @@
       "last_audited": "2026-12-21T02:00:12.348Z"
     },
     "app/(tabs)/settings.tsx": {
-      "content_sha256": "48a39c6b99ce826c1c13e3a062e413377610c2655b4e2bc24540c07181063ca1",
+      "content_sha256": "fb49f0e1a022ce7812ef695b90babb5fe3955774a27f17be154920997d4d497a",
       "spec_path": "docs/spec/app/(tabs)/settings.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-21T02:02:43.520Z"
+      "last_audited": "2026-12-23T06:26:29.465Z"
     },
     "app/(tabs)/timer.tsx": {
       "content_sha256": "caf19cc6b9972b0a624bc01e4d7c425031fdaae79ba37e225a488a3d32e47539",
@@ -283,11 +283,11 @@
       "last_audited": "2026-11-02T03:07:16.410Z"
     },
     "src/context/ThemeContext.tsx": {
-      "content_sha256": "6496a68bb7e1ae392cf25fdc15ea9866e8d882c6858d6c8a182e77bf4e1bf41d",
+      "content_sha256": "82ab51b4b4c6be0ac7cd2cdb6442ed657a08daf3db45fcabc2e1991adfbd33ed",
       "spec_path": "docs/spec/src/context/ThemeContext.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-21T02:00:12.488Z"
+      "last_audited": "2026-12-23T06:25:19.817Z"
     },
     "src/hooks/useArrivalEta.ts": {
       "content_sha256": "6ad60ac140eef01621753465b01939eb2eee166b7756a4f4fe2eb0524e01a558",
@@ -430,11 +430,11 @@
       "last_audited": "2026-07-31T23:25:27.521Z"
     },
     "src/theme/palettes.generated.ts": {
-      "content_sha256": "3caac901c4b67cdbd3de7cf1f3e456be77d865fb661ef07f6be3c5c2cc355844",
+      "content_sha256": "5d3d7d54a479846600fa2b317c94877fd607aff435befdbe764b1930707106b2",
       "spec_path": "docs/spec/src/theme/palettes.generated.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-21T02:00:12.691Z"
+      "last_audited": "2026-12-23T06:25:19.918Z"
     },
     "src/types/location.ts": {
       "content_sha256": "14f6b870e20d6d3e9a134f46efb91c96e4be5d18e3ce932473801bf10cdf3324",
@@ -584,11 +584,11 @@
       "last_audited": "2026-11-01T06:16:16.510Z"
     },
     "src/utils/themes.ts": {
-      "content_sha256": "fa6e799592d2ff0562679d023a03e04818d5e81af265564ed12d0604e1c72eed",
+      "content_sha256": "32bb05d3ad1d66079ee78c361d4f2d896fbc337ba8c090aab8eab7362ef11b3d",
       "spec_path": "docs/spec/src/utils/themes.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-21T02:00:12.775Z"
+      "last_audited": "2026-12-23T06:25:19.926Z"
     },
     "src/utils/time.ts": {
       "content_sha256": "a117e1a270999359127885c958ae1dce0f0c1407a1a8f55f152008c0155288fd",
@@ -649,11 +649,11 @@
       "last_audited": "2026-12-21T02:00:12.781Z"
     },
     "app/(tabs)": {
-      "input_hashes_sha256": "a2cce7b7490b6d09231e356f5f6a4c88377ded081934f45ba56baff9e2eac8ab",
+      "input_hashes_sha256": "0835152c7edfa844a228e7dcd672aa6aefa4a833831130b56d95c9c0c3c2daec",
       "spec_path": "docs/spec/app/(tabs)/_module.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-21T02:02:45.583Z"
+      "last_audited": "2026-12-23T06:26:29.551Z"
     },
     "infra/bin": {
       "input_hashes_sha256": "9c0e8b95a35bd301b1e81f9f1860b91a9fd467c03c07ff682546e0613def3df9",
@@ -726,11 +726,11 @@
       "last_audited": "2026-12-21T02:02:45.588Z"
     },
     "src/context": {
-      "input_hashes_sha256": "1bdeb525b4e39cfc630c19a9c5e9328a3fce821d0d9f6aacecb0adaab3f05f16",
+      "input_hashes_sha256": "a72072f27cf172d8f608fa1bda580f99cee3e743213776ff7296ca501495a472",
       "spec_path": "docs/spec/src/context/_module.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-21T02:00:12.782Z"
+      "last_audited": "2026-12-23T06:25:19.931Z"
     },
     "src/hooks": {
       "input_hashes_sha256": "7954c9c1ffcf09a68df3c63541974157208f44d6103a121c3bf3ff58b2c5ae15",
@@ -747,11 +747,11 @@
       "last_audited": "2026-08-01T19:39:26.661Z"
     },
     "src/theme": {
-      "input_hashes_sha256": "bdbfa8165b2dbb1f3e3e6f6853508c6bac14e56172b0f18113e2939823720e26",
+      "input_hashes_sha256": "be02581801757f749f12d1032043e536086a012cf60ac89e4635b74600854229",
       "spec_path": "docs/spec/src/theme/_module.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-21T02:00:12.783Z"
+      "last_audited": "2026-12-23T06:25:19.931Z"
     },
     "src/types": {
       "input_hashes_sha256": "55ed0d9f7fa6521fe6f43ec6e6a76806bb6c86c110ebf82792f2422358a7110f",
@@ -761,27 +761,27 @@
       "last_audited": "2026-09-14T02:10:09.350Z"
     },
     "src/utils": {
-      "input_hashes_sha256": "324ca9a447e68bab92fb4eedb7ac8f094520c5c1afeb6b1b1aa405c4bcdeac7e",
+      "input_hashes_sha256": "d4d1161415d894fcfb4ad15b8f85ba09d487d3c5192ae8e0426f19c4ac73fa13",
       "spec_path": "docs/spec/src/utils/_module.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-21T02:00:12.783Z"
+      "last_audited": "2026-12-23T06:25:19.931Z"
     }
   },
   "systems": {
     "architecture": {
-      "input_sha256": "ea55bc91b9ff9f65501acb08a952d2425ff6b8043f5665f869730dc9813cd33e",
+      "input_sha256": "a48bfedaa9bdc5d10c84e3968a1ffc13746471a4befb783d4e1bfa2043045d4c",
       "spec_path": "docs/spec/_systems/architecture.md",
       "extractor_version": "1.0.2",
       "renderer_version": "1.0.2",
-      "last_audited": "2026-12-21T02:00:12.792Z"
+      "last_audited": "2026-12-23T06:25:19.942Z"
     },
     "frontend-architecture": {
-      "input_sha256": "8cd4799d2895ecec1d42b233a181922361345c32f4140107ea1d4015a0e66466",
+      "input_sha256": "5233314261dc87e2a219716b5c5cf8bd7c82965b82514fb78039f3df514e3de9",
       "spec_path": "docs/spec/_systems/frontend-architecture.md",
       "extractor_version": "1.0.2",
       "renderer_version": "1.0.2",
-      "last_audited": "2026-12-21T02:00:12.791Z"
+      "last_audited": "2026-12-23T06:25:19.942Z"
     },
     "tech-stack": {
       "input_sha256": "0658c2899cf5f3d3d0475f9e7be68d52c6609af64df184201ebe96f28afc329c",

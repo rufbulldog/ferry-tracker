@@ -29,6 +29,35 @@ describe('themes', () => {
     expect(light.colors.primary).toBe(dark.colors.primary); // same brand color
   });
 
+  test('Holidays follows the month and keeps one saved id', () => {
+    const october = getTheme('holidays', 'light', new Date(2026, 9, 1));
+    const november = getTheme('holidays', 'light', new Date(2026, 10, 1));
+    expect(october).toMatchObject({ name: 'holidays', icon: '👻' });
+    expect(november).toMatchObject({ name: 'holidays', icon: '🦃' });
+    expect(october.colors.primary).not.toBe(november.colors.primary);
+    expect(resolveThemeId('holidays')).toBe('holidays');
+  });
+
+  test.each(Array.from({ length: 12 }, (_, month) => month))(
+    'Holidays month index %i has an icon and both modes',
+    (month) => {
+      const date = new Date(2026, month, 15);
+      const light = getTheme('holidays', 'light', date);
+      const dark = getTheme('holidays', 'dark', date);
+      expect(light).toMatchObject({ name: 'holidays', mode: 'light' });
+      expect(dark).toMatchObject({ name: 'holidays', mode: 'dark' });
+      expect(light.icon).toBeTruthy();
+      expect(dark.icon).toBe(light.icon);
+      expect(light.colors.pageBg).not.toBe(dark.colors.pageBg);
+    },
+  );
+
+  test.each(themeNames.filter((name) => name !== 'holidays'))('%s ignores the date', (name) => {
+    const january = getTheme(name, 'light', new Date(2026, 0, 15));
+    expect(january.icon).toBeUndefined();
+    expect(getTheme(name, 'light', new Date(2026, 9, 15))).toEqual(january);
+  });
+
   test('dark-primary themes get a readable tab tint', () => {
     expect(getTheme('kraken-navy', 'dark').colors.tint).toBe('#99D9D9');
     expect(getTheme('seahawks', 'dark').colors.tint).toBe('#69BE28');

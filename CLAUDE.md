@@ -128,8 +128,10 @@ There is no equivalent of kamilche-cabin's `deploy-sam.sh` wrapper here. CDK dep
 ## Themes
 
 Palettes come from the shared dev-utils themes package via the generated `src/theme/palettes.generated.ts`
-(`themes sync`, config in `themes.config.json`); never hand-edit it. The user picks a team in Settings and
-light/dark follows the phone (`ThemeContext` exposes `theme`, `mode`). Old saved theme ids migrate on launch.
+(`themes sync`, config in `themes.config.json`); never hand-edit it. The user picks a team or
+Holidays in Settings and light/dark follows the phone (`ThemeContext` exposes `theme`, `mode`, `date`). Holidays
+is one saved id whose palette and `icon` emoji (drawn in place of a logo) change with the month, so resolve
+themes with `getTheme(id, mode, date)` (`themeFor` + `useThemeDate` underneath). Old saved theme ids migrate on launch.
 
 ## Vessels tab
 

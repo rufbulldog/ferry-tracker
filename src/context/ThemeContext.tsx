@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useColorMode } from '../theme/palettes.generated';
+import { useColorMode, useThemeDate } from '../theme/palettes.generated';
 import { ThemeName, Theme, Mode, DEFAULT_THEME, getTheme, resolveThemeId } from '../utils/themes';
 
 const THEME_STORAGE_KEY = '@ferry_app_theme';
@@ -10,6 +10,8 @@ interface ThemeContextValue {
   /** The chosen theme in the phone's current light/dark mode. */
   theme: Theme;
   mode: Mode;
+  /** Today, for getTheme: Holidays changes by month. */
+  date: Date;
   setTheme: (name: ThemeName) => void;
   isLoading: boolean;
 }
@@ -20,6 +22,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [themeName, setThemeName] = useState<ThemeName>(DEFAULT_THEME);
   const [isLoading, setIsLoading] = useState(true);
   const mode = useColorMode();
+  const date = useThemeDate();
 
   useEffect(() => {
     AsyncStorage.getItem(THEME_STORAGE_KEY)
@@ -38,10 +41,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     AsyncStorage.setItem(THEME_STORAGE_KEY, name);
   };
 
-  const theme = getTheme(themeName, mode);
+  const theme = getTheme(themeName, mode, date);
 
   return (
-    <ThemeContext.Provider value={{ themeName, theme, mode, setTheme, isLoading }}>
+    <ThemeContext.Provider value={{ themeName, theme, mode, date, setTheme, isLoading }}>
       {children}
     </ThemeContext.Provider>
   );

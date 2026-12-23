@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: app/(tabs)/settings.tsx
-content_sha: 48a39c6b99ce826c1c13e3a062e413377610c2655b4e2bc24540c07181063ca1
+content_sha: fb49f0e1a022ce7812ef695b90babb5fe3955774a27f17be154920997d4d497a
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-12-21T02:02:43.520Z
+last_audited: 2026-12-23T06:26:29.465Z
 ---
 
 # settings.tsx
 
 **Path:** `app/(tabs)/settings.tsx`
-**Lines:** 470
+**Lines:** 480
 **Language:** TypeScript (TSX)
 
 ## Exports
