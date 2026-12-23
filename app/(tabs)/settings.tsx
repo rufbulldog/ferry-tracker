@@ -59,6 +59,7 @@ function ThemeSwatch({ theme, isSelected, onSelect }: ThemeSwatchProps) {
       ]}
       onPress={onSelect}
       activeOpacity={0.7}
+      accessibilityLabel={theme.label}
     >
       {theme.logoUrl && (
         <Image
@@ -66,6 +67,11 @@ function ThemeSwatch({ theme, isSelected, onSelect }: ThemeSwatchProps) {
           style={styles.logoImageDirect}
           resizeMode="contain"
         />
+      )}
+      {theme.icon && (
+        <Text style={styles.swatchIcon} allowFontScaling={false}>
+          {theme.icon}
+        </Text>
       )}
       {isSelected && (
         <View style={styles.checkBadge}>
@@ -308,7 +314,7 @@ function CheckInContactSection({ theme }: { theme: Theme }) {
 
 export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
-  const { themeName, theme, mode, setTheme } = useTheme();
+  const { themeName, theme, mode, date, setTheme } = useTheme();
 
   return (
     <ScrollView
@@ -331,7 +337,7 @@ export default function SettingsScreen() {
           {themeNames.map((id) => (
             <ThemeSwatch
               key={id}
-              theme={getTheme(id, mode)}
+              theme={getTheme(id, mode, date)}
               isSelected={themeName === id}
               onSelect={() => setTheme(id)}
             />
@@ -395,6 +401,10 @@ const styles = StyleSheet.create({
   },
   swatchSelected: {
     borderWidth: 3,
+  },
+  swatchIcon: {
+    fontSize: 34,
+    lineHeight: 42,
   },
   logoImageDirect: {
     width: 40,

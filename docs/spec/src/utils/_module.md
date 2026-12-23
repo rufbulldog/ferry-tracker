@@ -3,16 +3,16 @@ type: l2-module
 spec_version: 1
 path: src/utils
 file_count: 27
-total_lines: 3012
+total_lines: 3015
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-12-21T02:00:12.783Z
+last_audited: 2026-12-23T06:25:19.931Z
 ---
 
 # src/utils — Module Spec
 
 **Folder:** `src/utils`
-**Files:** 27 · **Lines:** 3012
+**Files:** 27 · **Lines:** 3015
 
 ## File inventory
 
@@ -37,7 +37,7 @@ last_audited: 2026-12-21T02:00:12.783Z
 | [`predictedDelay.ts`](./predictedDelay.md) | 98 |  |
 | [`routeGroups.ts`](./routeGroups.md) | 86 | The group + direction a route belongs to. |
 | [`sailingStats.ts`](./sailingStats.md) | 177 | Minutes after local midnight of a snapshot's scheduled departure. |
-| [`themes.ts`](./themes.md) | 36 | Any stored value (old ids, unknown, null) → a theme this app has. |
+| [`themes.ts`](./themes.md) | 39 | The date only matters to Holidays, which changes by month. |
 | [`time.ts`](./time.md) | 56 |  |
 | [`timerLegs.ts`](./timerLegs.md) | 127 | Label for a saved record. Car home→ferry is shared by Bainbridge and Kingston. |
 | [`transitConfig.ts`](./transitConfig.md) | 59 |  |
