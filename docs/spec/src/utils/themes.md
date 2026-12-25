@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: src/utils/themes.ts
-content_sha: 32bb05d3ad1d66079ee78c361d4f2d896fbc337ba8c090aab8eab7362ef11b3d
+content_sha: cca621b318be684b7d1d437ce4fe93546d5032c0054eac598f3227e1ac60613d
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-12-23T06:25:19.926Z
+last_audited: 2026-12-25T23:42:58.396Z
 ---
 
 # themes.ts
 
 **Path:** `src/utils/themes.ts`
-**Lines:** 39
+**Lines:** 42
 **Language:** TypeScript
 
 ## Exports
@@ -25,6 +25,7 @@ last_audited: 2026-12-23T06:25:19.926Z
 | `Theme` | interface |  |
 | `DEFAULT_THEME` | const | `ThemeId` |
 | `THEMES` | const | `Record<ThemeId, Theme>` |
+| `THEME_GROUPS` | const | `{ title: string; ids: ThemeId[] }[]` |
 | `resolveThemeId` | function | `(raw: string \| null \| undefined): ThemeId` |
 | `themeNames` | const | `ThemeName[]` |
 
@@ -36,4 +37,4 @@ last_audited: 2026-12-23T06:25:19.926Z
 ## Imports
 
 **Internal:**
-- `../theme/palettes.generated` (`DEFAULT_THEME`, `THEMES`, `THEME_IDS`, `resolveThemeId`, `themeFor`, `Mode`, `Palette`, `ThemeId`)
+- `../theme/palettes.generated` (`DEFAULT_THEME`, `THEMES`, `THEME_GROUPS`, `THEME_IDS`, `resolveThemeId`, `themeFor`, `Mode`, `Palette`, `ThemeId`)

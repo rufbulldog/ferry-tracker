@@ -20,7 +20,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../src/context/ThemeContext';
 import { useRoute } from '../../src/context/RouteContext';
 import { ALL_ROUTE_GROUPS, ROUTE_GROUPS } from '../../src/utils/routeGroups';
-import { Theme, themeNames, getTheme } from '../../src/utils/themes';
+import { Theme, THEME_GROUPS, getTheme } from '../../src/utils/themes';
 import {
   getPersonalCoords,
   setPersonalCoords,
@@ -48,29 +48,45 @@ interface ThemeSwatchProps {
   onSelect: () => void;
 }
 
+// Kamilche Cabin has no team logo: its tile is that app's icon.
+const CABIN_ICON = require('../../assets/themes/cabin.png');
+
+// A tile shows the theme's picture (logo, emoji or cabin icon), or its name when there's none to show.
 function ThemeSwatch({ theme, isSelected, onSelect }: ThemeSwatchProps) {
+  const [logoFailed, setLogoFailed] = useState(false);
+  const logoUrl = logoFailed ? undefined : theme.logoUrl;
 
   return (
     <TouchableOpacity
       style={[
         styles.swatch,
-        { backgroundColor: theme.colors.primary },
+        { backgroundColor: (logoUrl && theme.logoBg) || theme.colors.primary },
         isSelected && [styles.swatchSelected, { borderColor: theme.colors.border }],
       ]}
       onPress={onSelect}
       activeOpacity={0.7}
       accessibilityLabel={theme.label}
     >
-      {theme.logoUrl && (
+      {theme.name === 'cabin' ? (
+        <Image source={CABIN_ICON} style={styles.swatchFill} />
+      ) : logoUrl ? (
         <Image
-          source={{ uri: theme.logoUrl }}
+          source={{ uri: logoUrl }}
           style={styles.logoImageDirect}
           resizeMode="contain"
+          onError={() => setLogoFailed(true)}
         />
-      )}
-      {theme.icon && (
+      ) : theme.icon ? (
         <Text style={styles.swatchIcon} allowFontScaling={false}>
           {theme.icon}
+        </Text>
+      ) : (
+        <Text
+          style={[styles.swatchName, { color: theme.colors.onPrimary }]}
+          numberOfLines={2}
+          allowFontScaling={false}
+        >
+          {theme.label.replace(/ \(.*\)$/, '')}
         </Text>
       )}
       {isSelected && (
@@ -329,20 +345,30 @@ export default function SettingsScreen() {
         <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
           Theme
         </Text>
-        <Text style={[styles.infoText, { color: theme.colors.textMuted, marginBottom: 12 }]}>
+        <Text style={[styles.infoText, { color: theme.colors.textMuted, marginBottom: 4 }]}>
           Light or dark follows your phone's appearance setting.
         </Text>
 
-        <View style={styles.swatchGrid}>
-          {themeNames.map((id) => (
-            <ThemeSwatch
-              key={id}
-              theme={getTheme(id, mode, date)}
-              isSelected={themeName === id}
-              onSelect={() => setTheme(id)}
-            />
-          ))}
-        </View>
+        {THEME_GROUPS.map(({ title, ids }) => (
+          <View key={title}>
+            <Text
+              style={[styles.swatchGroupTitle, { color: theme.colors.textMuted }]}
+              accessibilityRole="header"
+            >
+              {title}
+            </Text>
+            <View style={styles.swatchGrid}>
+              {ids.map((id) => (
+                <ThemeSwatch
+                  key={id}
+                  theme={getTheme(id, mode, date)}
+                  isSelected={themeName === id}
+                  onSelect={() => setTheme(id)}
+                />
+              ))}
+            </View>
+          </View>
+        ))}
       </View>
 
       <RoutesSection theme={theme} />
@@ -386,6 +412,12 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginBottom: 16,
   },
+  swatchGroupTitle: {
+    fontSize: 13,
+    fontWeight: '600',
+    marginTop: 12,
+    marginBottom: 8,
+  },
   swatchGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -398,6 +430,19 @@ const styles = StyleSheet.create({
     padding: 6,
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  swatchFill: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: 70,
+    height: 70,
+  },
+  swatchName: {
+    fontSize: 12,
+    fontWeight: '600',
+    textAlign: 'center',
   },
   swatchSelected: {
     borderWidth: 3,

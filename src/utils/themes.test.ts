@@ -10,6 +10,12 @@ describe('themes', () => {
     expect(themeNames).toContain('seahawks');
   });
 
+  test('offers the whole shared catalog, Holidays last', () => {
+    expect(themeNames).toHaveLength(25);
+    expect(themeNames[themeNames.length - 1]).toBe('holidays');
+    expect(getTheme('cougars', 'light').logoBg).toBe('#E6E7E8'); // or its logo blends into the tile
+  });
+
   test.each([
     ['beavers-white', 'beavers'],
     ['blazers-white', 'blazers'],

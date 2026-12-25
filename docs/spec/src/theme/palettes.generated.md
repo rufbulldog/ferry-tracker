@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: src/theme/palettes.generated.ts
-content_sha: 5d3d7d54a479846600fa2b317c94877fd607aff435befdbe764b1930707106b2
+content_sha: 1de161cf8c2277eb474886d385e77fffb1fa910e52407dad38dd70e6489c834f
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-12-23T06:25:19.918Z
+last_audited: 2026-12-25T23:42:58.392Z
 ---
 
 # palettes.generated.ts
 
 **Path:** `src/theme/palettes.generated.ts`
-**Lines:** 1633
+**Lines:** 2278
 **Language:** TypeScript
 
 ## Exports
@@ -30,6 +30,7 @@ last_audited: 2026-12-23T06:25:19.918Z
 | `Theme` | interface |  |
 | `DEFAULT_THEME` | const | `ThemeId` |
 | `THEME_IDS` | const | `ThemeId[]` |
+| `THEME_GROUPS` | const | `{ title: string; ids: ThemeId[] }[]` |
 | `THEMES` | const | `Record<ThemeId, Theme>` |
 | `ModePreference` | type |  |
 

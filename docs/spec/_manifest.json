@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-23T06:26:29.559Z",
+  "generated_at": "2026-12-25T23:42:58.404Z",
   "files": {
     "app/(tabs)/_layout.tsx": {
       "content_sha256": "6a46390f845ecfc4c44ac1154e154aa98a0fc5d491027ed28666a1a351ac51a9",
@@ -17,11 +17,11 @@
       "last_audited": "2026-12-21T02:00:12.348Z"
     },
     "app/(tabs)/settings.tsx": {
-      "content_sha256": "fb49f0e1a022ce7812ef695b90babb5fe3955774a27f17be154920997d4d497a",
+      "content_sha256": "9c521773b3d20d4a624b77e3928eadfd9f4e1d86a01280d1a8870b1998007d76",
       "spec_path": "docs/spec/app/(tabs)/settings.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-23T06:26:29.465Z"
+      "last_audited": "2026-12-25T23:42:58.312Z"
     },
     "app/(tabs)/timer.tsx": {
       "content_sha256": "caf19cc6b9972b0a624bc01e4d7c425031fdaae79ba37e225a488a3d32e47539",
@@ -430,11 +430,11 @@
       "last_audited": "2026-07-31T23:25:27.521Z"
     },
     "src/theme/palettes.generated.ts": {
-      "content_sha256": "5d3d7d54a479846600fa2b317c94877fd607aff435befdbe764b1930707106b2",
+      "content_sha256": "1de161cf8c2277eb474886d385e77fffb1fa910e52407dad38dd70e6489c834f",
       "spec_path": "docs/spec/src/theme/palettes.generated.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-23T06:25:19.918Z"
+      "last_audited": "2026-12-25T23:42:58.392Z"
     },
     "src/types/location.ts": {
       "content_sha256": "14f6b870e20d6d3e9a134f46efb91c96e4be5d18e3ce932473801bf10cdf3324",
@@ -584,11 +584,11 @@
       "last_audited": "2026-11-01T06:16:16.510Z"
     },
     "src/utils/themes.ts": {
-      "content_sha256": "32bb05d3ad1d66079ee78c361d4f2d896fbc337ba8c090aab8eab7362ef11b3d",
+      "content_sha256": "cca621b318be684b7d1d437ce4fe93546d5032c0054eac598f3227e1ac60613d",
       "spec_path": "docs/spec/src/utils/themes.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-23T06:25:19.926Z"
+      "last_audited": "2026-12-25T23:42:58.396Z"
     },
     "src/utils/time.ts": {
       "content_sha256": "a117e1a270999359127885c958ae1dce0f0c1407a1a8f55f152008c0155288fd",
@@ -649,11 +649,11 @@
       "last_audited": "2026-12-21T02:00:12.781Z"
     },
     "app/(tabs)": {
-      "input_hashes_sha256": "0835152c7edfa844a228e7dcd672aa6aefa4a833831130b56d95c9c0c3c2daec",
+      "input_hashes_sha256": "7fc09c1f05fc3c7e05c48d89a3b7f3bf8c5bb96ad3a133c70f156df425872a33",
       "spec_path": "docs/spec/app/(tabs)/_module.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-23T06:26:29.551Z"
+      "last_audited": "2026-12-25T23:42:58.399Z"
     },
     "infra/bin": {
       "input_hashes_sha256": "9c0e8b95a35bd301b1e81f9f1860b91a9fd467c03c07ff682546e0613def3df9",
@@ -747,11 +747,11 @@
       "last_audited": "2026-08-01T19:39:26.661Z"
     },
     "src/theme": {
-      "input_hashes_sha256": "be02581801757f749f12d1032043e536086a012cf60ac89e4635b74600854229",
+      "input_hashes_sha256": "20485a9528c421b7a875235cb099e320690c9be852a45786946aeacaf62a14dc",
       "spec_path": "docs/spec/src/theme/_module.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-23T06:25:19.931Z"
+      "last_audited": "2026-12-25T23:42:58.399Z"
     },
     "src/types": {
       "input_hashes_sha256": "55ed0d9f7fa6521fe6f43ec6e6a76806bb6c86c110ebf82792f2422358a7110f",
@@ -761,11 +761,11 @@
       "last_audited": "2026-09-14T02:10:09.350Z"
     },
     "src/utils": {
-      "input_hashes_sha256": "d4d1161415d894fcfb4ad15b8f85ba09d487d3c5192ae8e0426f19c4ac73fa13",
+      "input_hashes_sha256": "19c78b25e5e46580f7ac2b56e4c63399ddeeb50fef02ef8476c581200b018a69",
       "spec_path": "docs/spec/src/utils/_module.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-23T06:25:19.931Z"
+      "last_audited": "2026-12-25T23:42:58.400Z"
     }
   },
   "systems": {
