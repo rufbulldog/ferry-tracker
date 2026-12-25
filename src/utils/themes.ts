@@ -5,6 +5,7 @@
 import {
   DEFAULT_THEME,
   THEMES,
+  THEME_GROUPS,
   THEME_IDS,
   resolveThemeId,
   themeFor,
@@ -20,13 +21,15 @@ export interface Theme {
   name: ThemeName;
   label: string;
   logoUrl?: string;
+  /** Tile background when the brand color would hide the logo. */
+  logoBg?: string;
   /** Emoji shown in place of a logo (Holidays). */
   icon?: string;
   mode: Mode;
   colors: Palette;
 }
 
-export { DEFAULT_THEME, THEMES, resolveThemeId };
+export { DEFAULT_THEME, THEMES, THEME_GROUPS, resolveThemeId };
 
 /** Picker order. */
 export const themeNames: ThemeName[] = THEME_IDS;
@@ -34,5 +37,5 @@ export const themeNames: ThemeName[] = THEME_IDS;
 /** The date only matters to Holidays, which changes by month. */
 export function getTheme(name: ThemeName, mode: Mode, date?: Date): Theme {
   const t = themeFor(name, date);
-  return { name: t.id, label: t.label, logoUrl: t.logoUrl, icon: t.icon, mode, colors: t[mode] };
+  return { name: t.id, label: t.label, logoUrl: t.logoUrl, logoBg: t.logoBg, icon: t.icon, mode, colors: t[mode] };
 }

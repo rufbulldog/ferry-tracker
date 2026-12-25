@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: app/(tabs)/settings.tsx
-content_sha: fb49f0e1a022ce7812ef695b90babb5fe3955774a27f17be154920997d4d497a
+content_sha: 9c521773b3d20d4a624b77e3928eadfd9f4e1d86a01280d1a8870b1998007d76
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-12-23T06:26:29.465Z
+last_audited: 2026-12-25T23:42:58.312Z
 ---
 
 # settings.tsx
 
 **Path:** `app/(tabs)/settings.tsx`
-**Lines:** 480
+**Lines:** 525
 **Language:** TypeScript (TSX)
 
 ## Exports
@@ -27,7 +27,7 @@ last_audited: 2026-12-23T06:26:29.465Z
 - `../../src/context/ThemeContext` (`useTheme`)
 - `../../src/store/personalLocations` (`getPersonalCoords`, `setPersonalCoords`, `PersonalCoords`)
 - `../../src/utils/routeGroups` (`ALL_ROUTE_GROUPS`, `ROUTE_GROUPS`)
-- `../../src/utils/themes` (`Theme`, `themeNames`, `getTheme`)
+- `../../src/utils/themes` (`Theme`, `THEME_GROUPS`, `getTheme`)
 
 **External:**
 - `@expo/vector-icons` (`Ionicons`)
