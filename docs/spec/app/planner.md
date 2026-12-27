@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: app/planner.tsx
-content_sha: d4d9ed35880c66cde638811bfccbdaa69f44d6343b2064506aa2d15f598eae2c
+content_sha: 05041bc059baefe062546343fb4b25aaac618fe7771d869e08fe1057994fb2da
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-12-21T02:00:12.366Z
+last_audited: 2026-12-27T22:38:16.137Z
 ---
 
 # planner.tsx
 
 **Path:** `app/planner.tsx`
-**Lines:** 281
+**Lines:** 283
 **Language:** TypeScript (TSX)
 
 ## Exports
@@ -24,6 +24,7 @@ last_audited: 2026-12-21T02:00:12.366Z
 
 **Internal:**
 - `../src/components/MonthCalendar` (`MonthCalendar`)
+- `../src/components/SampleData` (`SampleNote`)
 - `../src/context/RouteContext` (`useRoute`)
 - `../src/context/ThemeContext` (`useTheme`)
 - `../src/hooks/useDailyTrends` (`useRecentTrends`)

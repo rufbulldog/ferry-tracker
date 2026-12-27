@@ -17,6 +17,7 @@ import {
 import { FerryLive, type FerryLiveState } from "../../modules/ferry-live";
 import { driveAroundWins } from "../utils/bestSailing";
 import { formatTime } from "../utils/time";
+import { useSampleMode } from "../sample/useSample";
 
 /** A plan for the Live Activity, and whether it's a drive (spots once under way). */
 export interface LiveSource {
@@ -38,6 +39,7 @@ export interface BestSailingContextValue extends BestSailingState {
 // but react-query's own polling pauses when the app isn't focused).
 const SPACES_REFRESH_MS = 60_000;
 const TICK_MS = 30_000;
+const NO_PLAN = { best: null, alternatives: [] };
 
 // One app-wide best-sailing plan (one location watcher, one set of queries),
 // shared by the Ferry tab card, the Live Activity and the CarPlay screen.
@@ -45,6 +47,7 @@ const BestSailingContext = createContext<BestSailingContextValue | null>(null);
 
 export function BestSailingProvider({ children }: { children: ReactNode }) {
   const plan = useBestSailing();
+  const sample = useSampleMode();
   const queryClient = useQueryClient();
   const [commute, setCommuteState] = useState<LiveSource | null>(null);
   // Callers rebuild the source each render; only store real changes.
@@ -76,7 +79,7 @@ export function BestSailingProvider({ children }: { children: ReactNode }) {
   const live = useLiveActivity(source, now);
 
   // Keep the app awake and the spaces fresh while a car activity is on.
-  const keepAlive = live.active && !!source?.car;
+  const keepAlive = live.active && !!source?.car && !sample;
   useEffect(() => {
     if (!keepAlive || !FerryLive?.startKeepAlive) return;
     FerryLive.startKeepAlive();
@@ -90,7 +93,8 @@ export function BestSailingProvider({ children }: { children: ReactNode }) {
     };
   }, [keepAlive, queryClient]);
 
-  useCarPlaySnapshot(plan.hasLocation, plan);
+  // Made-up boats never go on the car's screen.
+  useCarPlaySnapshot(plan.hasLocation && !sample, sample ? NO_PLAN : plan);
   const value = { ...plan, live, setCommuteLive };
   return (
     <BestSailingContext.Provider value={value}>

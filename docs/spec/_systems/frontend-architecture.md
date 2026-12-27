@@ -6,7 +6,7 @@ discovered_from: code-graph + repo config
 resource_count: 21
 extractor_version: 1.0.2
 renderer_version: 1.0.2
-last_audited: 2026-12-23T06:25:19.932Z
+last_audited: 2026-12-27T22:38:16.302Z
 ---
 
 # Frontend architecture — System Spec
@@ -20,7 +20,7 @@ flowchart TD
   App["App (screens + components)"]
   App --> ctx_BestSailingContext["BestSailingContext — 4 consumers"]
   App --> ctx_RouteContext["RouteContext — 10 consumers"]
-  App --> ctx_ThemeContext["ThemeContext — 17 consumers"]
+  App --> ctx_ThemeContext["ThemeContext — 18 consumers"]
   App -.-> hook_useArrivalEta["useArrivalEta — 2 consumers"]
   App -.-> hook_useBestSailing["useBestSailing — 1 consumer"]
   App -.-> hook_useCarWait["useCarWait — 3 consumers"]
@@ -47,7 +47,7 @@ flowchart TD
 |---|---|---|
 | [`BestSailingContext.tsx`](../src/context/BestSailingContext.md) | `BestSailingProvider`, `useBestSailingContext`, `LiveSource`, `BestSailingContextValue` | 4 files |
 | [`RouteContext.tsx`](../src/context/RouteContext.md) | `RouteProvider`, `useRoute`, `ROUTE_GROUP_LABELS` | 10 files |
-| [`ThemeContext.tsx`](../src/context/ThemeContext.md) | `ThemeProvider`, `useTheme` | 17 files |
+| [`ThemeContext.tsx`](../src/context/ThemeContext.md) | `ThemeProvider`, `useTheme` | 18 files |
 
 ## Custom hooks (18)
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { Alert, AppState, Platform } from 'react-native';
 import { Stack } from 'expo-router';
 import { QueryClient, QueryClientProvider, focusManager } from '@tanstack/react-query';
@@ -9,7 +9,11 @@ import { BestSailingProvider } from '../src/context/BestSailingContext';
 import { ThemeProvider } from '../src/context/ThemeContext';
 import { useUserLocation } from '../src/hooks/useUserLocation';
 import { findNearestLocation, getRouteDefaults } from '../src/utils/locations';
-import { loadPersonalLocations } from '../src/store/personalLocations';
+import {
+  getPersonalLoadCount,
+  loadPersonalLocations,
+  subscribePersonalLocations,
+} from '../src/store/personalLocations';
 
 // React Native has no window focus events, so react-query never knows the app
 // came back from the background — it would keep serving the pre-suspend vessel
@@ -33,7 +37,7 @@ const queryClient = new QueryClient({
 function LocationDefaultsSetter() {
   const { location } = useUserLocation();
   const { setLocationDefaults, enabledGroups } = useRoute();
-  const [personalLoaded, setPersonalLoaded] = useState(false);
+  const personalLoads = useSyncExternalStore(subscribePersonalLocations, getPersonalLoadCount);
 
   // Load saved personal settings once at startup (from on-device storage).
   useEffect(() => {
@@ -44,17 +48,17 @@ function LocationDefaultsSetter() {
           'Your saved locations and check-in contact could not be read and have been cleared. Please re-enter them in Settings.',
         );
       }
-    }).finally(() => setPersonalLoaded(true));
+    });
   }, []);
 
   useEffect(() => {
-    if (!location || !personalLoaded) return;
+    if (!location || personalLoads === 0) return;
     const nearest = findNearestLocation(location.latitude, location.longitude);
     if (nearest && nearest.distanceMeters < 10000) {
       const defaults = getRouteDefaults(nearest.location.id, enabledGroups);
       if (defaults) setLocationDefaults(defaults.routeGroup, defaults.direction);
     }
-  }, [location, personalLoaded, setLocationDefaults, enabledGroups]);
+  }, [location, personalLoads, setLocationDefaults, enabledGroups]);
 
   return null;
 }

@@ -9,6 +9,7 @@ import { useTheme } from '../src/context/ThemeContext';
 import { useFutureSchedule, useValidDateRange } from '../src/hooks/useFutureSchedule';
 import { useTransitRecords } from '../src/hooks/useTransitRecords';
 import { useRecentTrends } from '../src/hooks/useDailyTrends';
+import { SampleNote } from '../src/components/SampleData';
 import { MonthCalendar } from '../src/components/MonthCalendar';
 import { ROUTES } from '../src/utils/constants';
 import { Vehicle } from '../src/types/storage';
@@ -114,6 +115,7 @@ export default function PlannerScreen() {
 
       {/* Sailing list */}
       <ScrollView contentContainerStyle={styles.listContent}>
+        <SampleNote />
         {isLoading && (
           <View style={styles.centerBox}>
             <ActivityIndicator color={theme.colors.primary500} />

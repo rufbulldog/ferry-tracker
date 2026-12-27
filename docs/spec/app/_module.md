@@ -3,23 +3,23 @@ type: l2-module
 spec_version: 1
 path: app
 file_count: 2
-total_lines: 364
+total_lines: 370
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-12-21T02:00:12.781Z
+last_audited: 2026-12-27T22:38:16.299Z
 ---
 
 # app — Module Spec
 
 **Folder:** `app`
-**Files:** 2 · **Lines:** 364
+**Files:** 2 · **Lines:** 370
 
 ## File inventory
 
 | File | Lines | Purpose |
 |---|---|---|
-| [`_layout.tsx`](./_layout.md) | 83 |  |
-| [`planner.tsx`](./planner.md) | 281 |  |
+| [`_layout.tsx`](./_layout.md) | 87 |  |
+| [`planner.tsx`](./planner.md) | 283 |  |
 
 ## Internal-only files
 

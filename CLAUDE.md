@@ -146,6 +146,22 @@ by its map badge and list row; colours come from `themeVesselPalette` (pillText 
 `primary`, which is dark on some themes) with `readableOn` for badge text. Tapping a row or marker selects it
 (per route). Boats within ~1.5 km stack their badges (`stackSlots`). The Send ETA FAB is hidden on `/vessels`.
 
+## Sample data
+
+"Look around with sample data" (Settings → About, and Home's error and empty cards) swaps the live feeds for a
+made-up day of ferries, for demos. Code in `src/sample/`; UI in `src/components/SampleData.tsx`. It lives in memory:
+a relaunch goes back to live data, and each opening starts afresh.
+
+- `sampleFerries.ts` answers every backend path from one timetable. **A new endpoint needs an answer there**; until
+  then that call fails in sample data. Create any new axios instance with `withSampleData` (`src/api/client.ts`),
+  and don't call `fetch` directly, or it will reach the network.
+- **Save app settings through `appStorage`** (`src/sample/storage.ts`), not AsyncStorage, so looking around never
+  reads or changes real ones. The theme is the exception: `ThemeContext` keeps the current one and just doesn't save.
+- Anything else that leaves the app checks `isSampleMode()` / `useSampleMode()`: GPS, Apple Maps drive times,
+  terminal cameras, theme logos, the Send ETA text, CarPlay and the background keep-alive are all off. The Live
+  Activity works, marked "Sample data". The Vessels map still loads Apple's map tiles.
+- Keep sample code out of the `src/utils` modules that `/plan` bundles.
+
 ## Things to remember
 
 - **iOS-only by default.** Don't suggest `eas submit android` unless the user has explicitly confirmed Google Play Console + service account JSON are configured.

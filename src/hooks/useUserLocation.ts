@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { AppState, AppStateStatus } from 'react-native';
 import * as Location from 'expo-location';
+import { SAMPLE_LOCATION } from '../sample/places';
+import { useSampleMode } from '../sample/useSample';
 
 interface UserLocation {
   latitude: number;
@@ -19,8 +21,10 @@ export function useUserLocation(): UseUserLocationResult {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const appState = useRef(AppState.currentState);
+  const sample = useSampleMode();
 
   const fetchLocation = useCallback(async () => {
+    if (sample) return;
     try {
       setLoading(true);
       setError(null);
@@ -45,7 +49,7 @@ export function useUserLocation(): UseUserLocationResult {
       setError(e instanceof Error ? e.message : 'Failed to get location');
       setLoading(false);
     }
-  }, []);
+  }, [sample]);
 
   // Fetch on mount. fetchLocation sets `loading` (already true initially) before
   // awaiting the GPS/permission APIs — a legitimate external-system sync.
@@ -67,5 +71,6 @@ export function useUserLocation(): UseUserLocationResult {
     return () => subscription.remove();
   }, [fetchLocation]);
 
+  if (sample) return { location: SAMPLE_LOCATION, loading: false, error: null, refresh: fetchLocation };
   return { location, loading, error, refresh: fetchLocation };
 }

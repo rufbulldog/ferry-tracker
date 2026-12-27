@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { FerryLive } from "../../modules/ferry-live";
+import { isSampleMode } from "../sample/sampleMode";
 
 export interface DrivePoint {
   id: string;
@@ -20,6 +21,8 @@ const NONE: DriveMinutes = {};
 const snap = (v: number) => Math.round(v * GRID) / GRID;
 
 async function lookup(from: { lat: number; lon: number }, to: DrivePoint[]): Promise<DriveMinutes> {
+  // Apple Maps would get the sample places; the estimate is enough.
+  if (isSampleMode()) return NONE;
   const seconds = await FerryLive!.driveTimes!(
     from.lat,
     from.lon,

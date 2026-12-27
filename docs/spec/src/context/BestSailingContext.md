@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: src/context/BestSailingContext.tsx
-content_sha: fbb43c7b7b622f41c255d58bd2215fd08b40b6d6e36beb9c8015bcc6a23bf2c1
+content_sha: 3b15dfa8e53d7673009bbb0a26065231c6c48de23ea0c5ed25174cbb2629e560
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-11-02T04:30:53.404Z
+last_audited: 2026-12-27T22:38:16.167Z
 ---
 
 # BestSailingContext.tsx
 
 **Path:** `src/context/BestSailingContext.tsx`
-**Lines:** 110
+**Lines:** 114
 **Language:** TypeScript (TSX)
 
 ## Exports
@@ -33,6 +33,7 @@ last_audited: 2026-11-02T04:30:53.404Z
 - `../../modules/ferry-live` (`FerryLive`, `FerryLiveState`)
 - `../hooks/useBestSailing` (`useBestSailing`, `BestSailingState`)
 - `../hooks/useLiveActivity` (`toLiveState`, `useCarPlaySnapshot`, `useLiveActivity`)
+- `../sample/useSample` (`useSampleMode`)
 - `../utils/bestSailing` (`driveAroundWins`)
 - `../utils/time` (`formatTime`)
 

@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: src/context/ThemeContext.tsx
-content_sha: 82ab51b4b4c6be0ac7cd2cdb6442ed657a08daf3db45fcabc2e1991adfbd33ed
+content_sha: d3ca056cfa8729057b66506ea6fdfbb0d1a7084da61520d2d640ed6329f4f256
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-12-23T06:25:19.817Z
+last_audited: 2026-12-27T22:38:16.188Z
 ---
 
 # ThemeContext.tsx
 
 **Path:** `src/context/ThemeContext.tsx`
-**Lines:** 60
+**Lines:** 64
 **Language:** TypeScript (TSX)
 
 ## Exports
@@ -24,6 +24,8 @@ last_audited: 2026-12-23T06:25:19.817Z
 ## Imports
 
 **Internal:**
+- `../sample/flag` (`isSampleMode`)
+- `../sample/useSample` (`useSampleMode`)
 - `../theme/palettes.generated` (`useColorMode`, `useThemeDate`)
 - `../utils/themes` (`ThemeName`, `Theme`, `Mode`, `DEFAULT_THEME`, `getTheme`, `resolveThemeId`)
 

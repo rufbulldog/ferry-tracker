@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: src/api/backend.ts
-content_sha: b4cbd4bcc0c1c2884a1f0e0a9d103312b009e82ac097c5286692cefc5cb51f0d
+content_sha: 3c002b05777b9ce26df5e54250af2d3644b54c779bd19c9d66c4f901b7aea5b3
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-06-23T02:13:37.639Z
+last_audited: 2026-12-27T22:38:16.149Z
 ---
 
 # backend.ts
 
 **Path:** `src/api/backend.ts`
-**Lines:** 88
+**Lines:** 92
 **Language:** TypeScript
 
 ## Exports
@@ -30,7 +30,9 @@ last_audited: 2026-06-23T02:13:37.639Z
 ## Imports
 
 **Internal:**
+- `../sample/sampleMode` (`isSampleMode`)
 - `../types/storage` (`TransitRecord`, `DepartureSnapshot`)
+- `./client` (`withSampleData`)
 
 **External:**
 - `axios` (`default as axios`)

@@ -1,16 +1,20 @@
 import axios from 'axios';
+import { isSampleMode } from '../sample/sampleMode';
+import { withSampleData } from './client';
 import { TransitRecord, DepartureSnapshot } from '../types/storage';
 
 // API URL from environment - will be set after CDK deploy
 const API_URL = process.env.EXPO_PUBLIC_API_URL || '';
 
-const api = axios.create({
+const api = withSampleData(axios.create({
   baseURL: API_URL,
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
   },
-});
+}));
+
+const noBackend = () => !API_URL && !isSampleMode();
 
 // Transit Records API
 export interface CreateTransitRecordInput {
@@ -20,7 +24,7 @@ export interface CreateTransitRecordInput {
 }
 
 export async function getTransitRecords(): Promise<TransitRecord[]> {
-  if (!API_URL) {
+  if (noBackend()) {
     console.warn('API_URL not configured, returning empty array');
     return [];
   }
@@ -29,7 +33,7 @@ export async function getTransitRecords(): Promise<TransitRecord[]> {
 }
 
 export async function createTransitRecord(input: CreateTransitRecordInput): Promise<TransitRecord> {
-  if (!API_URL) {
+  if (noBackend()) {
     throw new Error('API_URL not configured');
   }
   const response = await api.post<TransitRecord>('/transit-records', input);
@@ -37,7 +41,7 @@ export async function createTransitRecord(input: CreateTransitRecordInput): Prom
 }
 
 export async function deleteTransitRecord(id: string): Promise<void> {
-  if (!API_URL) {
+  if (noBackend()) {
     throw new Error('API_URL not configured');
   }
   await api.delete(`/transit-records/${id}`);
@@ -52,7 +56,7 @@ export interface TrendsResponse {
 }
 
 export async function getTodayTrends(route: string): Promise<DepartureSnapshot[]> {
-  if (!API_URL) {
+  if (noBackend()) {
     console.warn('API_URL not configured, returning empty array');
     return [];
   }
@@ -64,7 +68,7 @@ export async function getTodayTrends(route: string): Promise<DepartureSnapshot[]
 }
 
 export async function getRecentTrends(route: string, days: number = 7): Promise<DepartureSnapshot[]> {
-  if (!API_URL) {
+  if (noBackend()) {
     console.warn('API_URL not configured, returning empty array');
     return [];
   }
@@ -76,7 +80,7 @@ export async function getRecentTrends(route: string, days: number = 7): Promise<
 
 // Get the most recent departure(s) for real-time display
 export async function getLatestDepartures(route: string, limit: number = 1): Promise<DepartureSnapshot[]> {
-  if (!API_URL) {
+  if (noBackend()) {
     console.warn('API_URL not configured, returning empty array');
     return [];
   }

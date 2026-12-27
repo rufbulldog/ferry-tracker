@@ -4,6 +4,7 @@ import { useMemo, useState, useEffect } from 'react';
 import { useRecentTrends } from '../../src/hooks/useDailyTrends';
 import { useNextDepartures } from '../../src/hooks/useNextDepartures';
 import { useRoute } from '../../src/context/RouteContext';
+import { SampleNote } from '../../src/components/SampleData';
 import { useTheme } from '../../src/context/ThemeContext';
 import { Theme } from '../../src/utils/themes';
 import { CarMeter } from '../../src/components/CarMeter';
@@ -160,6 +161,7 @@ export default function TrendsScreen() {
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: theme.colors.pageBg }]} contentContainerStyle={styles.content}>
+      <SampleNote />
       <View style={styles.controlsRow}>
         <Segmented
           theme={theme}

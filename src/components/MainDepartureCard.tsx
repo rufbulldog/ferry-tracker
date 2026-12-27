@@ -12,6 +12,7 @@ import { Text } from 'react-native-paper';
 import { Ionicons } from '@expo/vector-icons';
 import { DepartureInfo } from '../hooks/useNextDepartures';
 import { TERMINAL_CAMERAS } from '../utils/constants';
+import { useSampleMode } from '../sample/useSample';
 import { formatTime, getMinutesUntil } from '../utils/time';
 import { effectiveFerryDeparture } from '../utils/ferryDeparture';
 import { CAPACITY_TONE_LABEL, capacityTone, carsPerBar, percentFull } from '../utils/capacityMeter';
@@ -96,7 +97,9 @@ export function MainDepartureCard({
   // mount fetches a fresh frame, then bumped by 1 on every manual/swipe refresh.
   const [refreshKey, setRefreshKey] = useState(() => Date.now());
 
-  const cameras = TERMINAL_CAMERAS[terminalId] || [];
+  // Live pictures would contradict made-up boats.
+  const sample = useSampleMode();
+  const cameras = (!sample && TERMINAL_CAMERAS[terminalId]) || [];
 
   const handleFlip = useCallback(() => {
     const toValue = isFlipped ? 0 : 1;

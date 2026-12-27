@@ -4,6 +4,7 @@ import { DepartureInfo } from "./useNextDepartures";
 import { ROUTES } from "../utils/constants";
 import { formatTime } from "../utils/time";
 import { BestSailingResult, SailingPick } from "../utils/bestSailing";
+import { useSampleMode } from "../sample/useSample";
 import { withEnRoute } from "../utils/liveSpots";
 
 export function toLiveState(
@@ -47,11 +48,28 @@ export function useLiveActivity(
   const lastPushed = useRef<string | null>(null);
   const enRoute = useRef(false);
   const startSpaces = useRef(new Map<number, number>());
+  // Opening or leaving sample data ends the activity: it was about other boats.
+  const sample = useSampleMode();
+  const [shownFor, setShownFor] = useState(sample);
+  if (shownFor !== sample) {
+    setShownFor(sample);
+    setActive(false);
+  }
+  const endedFor = useRef(sample);
+  useEffect(() => {
+    if (endedFor.current === sample) return;
+    endedFor.current = sample;
+    lastPushed.current = null;
+    enRoute.current = false;
+    startSpaces.current.clear();
+    FerryLive?.end().catch(() => {});
+  }, [sample]);
 
   useEffect(() => {
     if (!FerryLive || !active || !source) return;
-    const state = withEnRoute(source, nowMs, true, enRoute.current, startSpaces.current);
-    if (state.enRoute) enRoute.current = true;
+    const live = withEnRoute(source, nowMs, true, enRoute.current, startSpaces.current);
+    if (live.enRoute) enRoute.current = true;
+    const state = sample ? { ...live, note: "Sample data" } : live;
     const key = JSON.stringify(state);
     if (key === lastPushed.current) return;
     lastPushed.current = key;
@@ -59,7 +77,7 @@ export function useLiveActivity(
       console.warn("Live Activity update failed", e);
       setActive(false);
     });
-  }, [active, source, nowMs]);
+  }, [active, source, nowMs, sample]);
 
   const toggle = useCallback(() => {
     if (!FerryLive) return;

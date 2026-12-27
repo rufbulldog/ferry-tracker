@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: src/hooks/useUserLocation.ts
-content_sha: 9254e5899d8e88798355e583d218ac96c4facb4e918adb9cfb59d2937580e9fc
+content_sha: e6db4cbea7250b447e5f92e77457606fa91642484de32e3a4ada212572d7135b
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-07-31T23:25:27.521Z
+last_audited: 2026-12-27T22:38:16.276Z
 ---
 
 # useUserLocation.ts
 
 **Path:** `src/hooks/useUserLocation.ts`
-**Lines:** 72
+**Lines:** 77
 **Language:** TypeScript
 
 ## Exports
@@ -21,6 +21,10 @@ last_audited: 2026-07-31T23:25:27.521Z
 | `useUserLocation` | function | `(): UseUserLocationResult` |
 
 ## Imports
+
+**Internal:**
+- `../sample/places` (`SAMPLE_LOCATION`)
+- `../sample/useSample` (`useSampleMode`)
 
 **External:**
 - `expo-location` (`* as Location`)

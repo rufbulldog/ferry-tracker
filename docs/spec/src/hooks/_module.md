@@ -3,16 +3,16 @@ type: l2-module
 spec_version: 1
 path: src/hooks
 file_count: 18
-total_lines: 1674
+total_lines: 1703
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-11-03T07:59:21.948Z
+last_audited: 2026-12-27T22:38:16.302Z
 ---
 
 # src/hooks — Module Spec
 
 **Folder:** `src/hooks`
-**Files:** 18 · **Lines:** 1674
+**Files:** 18 · **Lines:** 1703
 
 ## File inventory
 
@@ -22,10 +22,10 @@ last_audited: 2026-11-03T07:59:21.948Z
 | [`useBestSailing.ts`](./useBestSailing.md) | 214 | Best sailing to drive to from your current position, across both route |
 | [`useCarWait.ts`](./useCarWait.md) | 76 | Combine live capacity, WSF wait-time notes, WSF alerts, and recorded history |
 | [`useDailyTrends.ts`](./useDailyTrends.md) | 124 |  |
-| [`useDriveTimes.ts`](./useDriveTimes.md) | 79 | Apple Maps road drive times (with traffic) from `origin` to each point. |
+| [`useDriveTimes.ts`](./useDriveTimes.md) | 82 | Apple Maps road drive times (with traffic) from `origin` to each point. |
 | [`useFutureSchedule.ts`](./useFutureSchedule.md) | 49 | Full sailing list for a route on a given date (YYYY-MM-DD). Schedules are |
 | [`useLatestDeparture.ts`](./useLatestDeparture.md) | 50 |  |
-| [`useLiveActivity.ts`](./useLiveActivity.md) | 117 | Mirror a plan into a Live Activity (Lock Screen, Dynamic Island, and the |
+| [`useLiveActivity.ts`](./useLiveActivity.md) | 135 | Mirror a plan into a Live Activity (Lock Screen, Dynamic Island, and the |
 | [`useNextDepartures.ts`](./useNextDepartures.md) | 52 |  |
 | [`useRecommendation.ts`](./useRecommendation.md) | 240 |  |
 | [`useTerminalBulletins.ts`](./useTerminalBulletins.md) | 30 |  |
@@ -33,9 +33,9 @@ last_audited: 2026-11-03T07:59:21.948Z
 | [`useTerminalWaitTimes.ts`](./useTerminalWaitTimes.md) | 29 | WSF vehicle wait-time notes for a terminal. The `/wsf/waittimes/{id}` proxy |
 | [`useTimer.ts`](./useTimer.md) | 198 |  |
 | [`useTransitRecords.ts`](./useTransitRecords.md) | 131 |  |
-| [`useUserLocation.ts`](./useUserLocation.md) | 72 |  |
+| [`useUserLocation.ts`](./useUserLocation.md) | 77 |  |
 | [`useVesselLocations.ts`](./useVesselLocations.md) | 12 |  |
-| [`useWatchedLocation.ts`](./useWatchedLocation.md) | 67 | Continuously updated position while the app is in the foreground — for the |
+| [`useWatchedLocation.ts`](./useWatchedLocation.md) | 70 | Continuously updated position while the app is in the foreground — for the |
 
 ## Public surface
 
@@ -77,6 +77,8 @@ Files in this folder imported from elsewhere:
 - `useUserLocation.ts` — used by 2 files
   - `app/(tabs)/timer.tsx`
   - `app/_layout.tsx`
+- `useVesselLocations.ts` — used by 1 file
+  - `app/(tabs)/vessels.tsx`
 
 ## Internal-only files
 
@@ -85,7 +87,6 @@ Files in this folder not imported by any file outside it (candidates for cleanup
 - `useDriveTimes.ts`
 - `useTerminalConditions.ts`
 - `useTerminalWaitTimes.ts`
-- `useVesselLocations.ts`
 - `useWatchedLocation.ts`
 
 ## Cross-refs

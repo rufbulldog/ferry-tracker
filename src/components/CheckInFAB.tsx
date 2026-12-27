@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { AppState, Linking, StyleSheet, TouchableOpacity } from 'react-native';
+import { Alert, AppState, Linking, StyleSheet, TouchableOpacity } from 'react-native';
 import { useQueryClient } from '@tanstack/react-query';
 import { Text } from 'react-native-paper';
 import { Ionicons } from '@expo/vector-icons';
@@ -9,6 +9,7 @@ import { useArrivalEta } from '../hooks/useArrivalEta';
 import { getContactNumber, subscribePersonalLocations } from '../store/personalLocations';
 import { setCheckIn } from '../store/checkIn';
 import { formatTime } from '../utils/time';
+import { isSampleMode } from '../sample/sampleMode';
 
 interface CheckInFABProps {
   /** Render as a full-width button in the page flow instead of floating. */
@@ -75,6 +76,10 @@ export function CheckInFAB({ inline = false }: CheckInFABProps) {
       });
     }
     const message = `⛴️ Boarded, ETA: ${formatTime(arrival.etaTime)}`;
+    if (isSampleMode()) {
+      Alert.alert('Sample data', `With live ferries, this opens a text to your contact:\n\n${message}`);
+      return;
+    }
     const smsUrl = `sms:${contactNumber}&body=${encodeURIComponent(message)}`;
     Linking.openURL(smsUrl);
   };

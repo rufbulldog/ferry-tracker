@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: app/_layout.tsx
-content_sha: 13e08d5ecdb069a6739e850bd392dcb500d58f64e84dac8e674d0c5a88b3a751
+content_sha: 6da461fd1215811a8780eb5a7aa420af4636bf0720a308283531ca1a1fb04cd9
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-11-02T03:07:13.242Z
+last_audited: 2026-12-27T22:38:09.355Z
 ---
 
 # _layout.tsx
 
 **Path:** `app/_layout.tsx`
-**Lines:** 83
+**Lines:** 87
 **Language:** TypeScript (TSX)
 
 ## Exports
@@ -27,13 +27,13 @@ last_audited: 2026-11-02T03:07:13.242Z
 - `../src/context/RouteContext` (`RouteProvider`, `useRoute`)
 - `../src/context/ThemeContext` (`ThemeProvider`)
 - `../src/hooks/useUserLocation` (`useUserLocation`)
-- `../src/store/personalLocations` (`loadPersonalLocations`)
+- `../src/store/personalLocations` (`getPersonalLoadCount`, `loadPersonalLocations`, `subscribePersonalLocations`)
 - `../src/utils/locations` (`findNearestLocation`, `getRouteDefaults`)
 
 **External:**
 - `@tanstack/react-query` (`QueryClient`, `QueryClientProvider`, `focusManager`)
 - `expo-router` (`Stack`)
-- `react` (`useEffect`, `useState`)
+- `react` (`useEffect`, `useSyncExternalStore`)
 - `react-native` (`Alert`, `AppState`, `Platform`)
 - `react-native-paper` (`PaperProvider`)
 - `react-native-safe-area-context` (`SafeAreaProvider`)

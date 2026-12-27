@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { AppState, AppStateStatus } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { appStorage } from '../sample/storage';
 
 const TIMER_STORAGE_KEY = 'ferry-timer-state';
 
@@ -33,7 +33,7 @@ export function useTimer() {
     return previousElapsedRef.current + Math.floor((Date.now() - startTimestampRef.current) / 1000);
   }, []);
 
-  // Persist timer state to AsyncStorage
+  // Persist timer state to storage
   const persistState = useCallback(async (running: boolean, paused: boolean) => {
     const state: PersistedTimerState = {
       startTimestamp: startTimestampRef.current ?? 0,
@@ -41,18 +41,18 @@ export function useTimer() {
       isRunning: running,
       isPaused: paused,
     };
-    await AsyncStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(state));
+    await appStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(state));
   }, []);
 
   const clearPersistedState = useCallback(async () => {
-    await AsyncStorage.removeItem(TIMER_STORAGE_KEY);
+    await appStorage.removeItem(TIMER_STORAGE_KEY);
   }, []);
 
   // Restore timer state on mount (crash recovery)
   useEffect(() => {
     (async () => {
       try {
-        const stored = await AsyncStorage.getItem(TIMER_STORAGE_KEY);
+        const stored = await appStorage.getItem(TIMER_STORAGE_KEY);
         if (stored) {
           const state: PersistedTimerState = JSON.parse(stored);
           if (state.isRunning && state.startTimestamp > 0) {

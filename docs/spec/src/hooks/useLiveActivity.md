@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: src/hooks/useLiveActivity.ts
-content_sha: 544d08b8fce8eb3b9e3fc7575855ce96716a745cbc37cf06a67fdc5c42ea4bcd
+content_sha: b3d28ad7791701c82df0fcab51cb9b1f74937899290d951f44c1eb3971371b1f
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-11-03T05:46:28.312Z
+last_audited: 2026-12-27T22:38:16.222Z
 ---
 
 # useLiveActivity.ts
 
 **Path:** `src/hooks/useLiveActivity.ts`
-**Lines:** 117
+**Lines:** 135
 **Language:** TypeScript
 
 ## Exports
@@ -32,6 +32,7 @@ last_audited: 2026-11-03T05:46:28.312Z
 
 **Internal:**
 - `../../modules/ferry-live` (`CarPlaySnapshot`, `FerryLive`, `FerryLiveState`)
+- `../sample/useSample` (`useSampleMode`)
 - `../utils/bestSailing` (`BestSailingResult`, `SailingPick`)
 - `../utils/constants` (`ROUTES`)
 - `../utils/liveSpots` (`withEnRoute`)

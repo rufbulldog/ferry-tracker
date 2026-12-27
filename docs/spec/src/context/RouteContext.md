@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: src/context/RouteContext.tsx
-content_sha: eaf66efc2c3701e1239208c5c6a1b0c059036a63c838ea917e133a168b4d8f46
+content_sha: 94bc1ae22c492a1030ffc181b83559f9bbcf3d9f1f876f16f39ac83ae2b531e6
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-11-02T03:07:16.410Z
+last_audited: 2026-12-27T22:38:16.169Z
 ---
 
 # RouteContext.tsx
 
 **Path:** `src/context/RouteContext.tsx`
-**Lines:** 126
+**Lines:** 128
 **Language:** TypeScript (TSX)
 
 ## Exports
@@ -25,9 +25,10 @@ last_audited: 2026-11-02T03:07:16.410Z
 ## Imports
 
 **Internal:**
+- `../sample/storage` (`appStorage`)
+- `../sample/useSample` (`useSampleMode`)
 - `../utils/constants` (`Route`)
 - `../utils/routeGroups` (`ROUTE_GROUPS`, `RouteGroup`, `Direction`, `DEFAULT_ENABLED_ROUTE_GROUPS`, `normalizeEnabledGroups`, `routeFor`)
 
 **External:**
-- `@react-native-async-storage/async-storage` (`default as AsyncStorage`)
 - `react` (`default as React`, `createContext`, `useContext`, `useState`, `useCallback`, `useEffect`, `useRef`, `ReactNode`)

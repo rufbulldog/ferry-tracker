@@ -2,10 +2,10 @@
 type: l1-file
 spec_version: 1
 source: src/hooks/useTimer.ts
-content_sha: 483dfe2e134fbb839dd2a92cb12afefefddedd63c18f50248f33f73f171c7f2c
+content_sha: 096b9b441796175df01b068913fba5cb7bd7311080054165d0fc42c13b86e9a1
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-06-23T02:13:37.702Z
+last_audited: 2026-12-27T22:38:16.244Z
 ---
 
 # useTimer.ts
@@ -23,7 +23,9 @@ last_audited: 2026-06-23T02:13:37.702Z
 
 ## Imports
 
+**Internal:**
+- `../sample/storage` (`appStorage`)
+
 **External:**
-- `@react-native-async-storage/async-storage` (`default as AsyncStorage`)
 - `react` (`useState`, `useEffect`, `useRef`, `useCallback`)
 - `react-native` (`AppState`, `AppStateStatus`)

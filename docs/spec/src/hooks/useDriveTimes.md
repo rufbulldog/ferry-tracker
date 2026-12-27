@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: src/hooks/useDriveTimes.ts
-content_sha: 9198935392cd77bccf91ffcde82af6ccca7e57e0340bf4eedafb6e240f8e422d
+content_sha: b0acbab39e7cab3bcfb14ca6a065aee92aadfa6385e42931b695ad65602ac161
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-11-02T03:53:15.248Z
+last_audited: 2026-12-27T22:38:16.197Z
 ---
 
 # useDriveTimes.ts
 
 **Path:** `src/hooks/useDriveTimes.ts`
-**Lines:** 79
+**Lines:** 82
 **Language:** TypeScript
 
 ## Exports
@@ -33,6 +33,7 @@ last_audited: 2026-11-02T03:53:15.248Z
 
 **Internal:**
 - `../../modules/ferry-live` (`FerryLive`)
+- `../sample/sampleMode` (`isSampleMode`)
 
 **External:**
 - `@tanstack/react-query` (`useQuery`)

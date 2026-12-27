@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { AppState } from "react-native";
 import * as Location from "expo-location";
+import { SAMPLE_LOCATION } from "../sample/places";
+import { useSampleMode } from "../sample/useSample";
 
 export interface WatchedLocation {
   latitude: number;
@@ -20,6 +22,7 @@ const TIME_INTERVAL_MS = 30_000;
 export function useWatchedLocation(): WatchedLocation | null {
   const [location, setLocation] = useState<WatchedLocation | null>(null);
   const [active, setActive] = useState(AppState.currentState === "active");
+  const sample = useSampleMode();
 
   useEffect(() => {
     const sub = AppState.addEventListener("change", (s) =>
@@ -29,7 +32,7 @@ export function useWatchedLocation(): WatchedLocation | null {
   }, []);
 
   useEffect(() => {
-    if (!active) return;
+    if (!active || sample) return;
     let cancelled = false;
     let subscription: Location.LocationSubscription | null = null;
 
@@ -60,7 +63,7 @@ export function useWatchedLocation(): WatchedLocation | null {
       cancelled = true;
       subscription?.remove();
     };
-  }, [active]);
+  }, [active, sample]);
 
-  return location;
+  return sample ? SAMPLE_LOCATION : location;
 }

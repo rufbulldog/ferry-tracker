@@ -106,6 +106,10 @@ The old Time and Leave tabs, combined into one Next Sailing card.
 - **Foreground refresh** - re-fetches location when the app returns to foreground
 - **Manual refresh** - pull-to-refresh also updates GPS location
 
+### Sample Data
+**Look around with sample data** (Settings → About, or Home when ferries can't load) shows a made-up day of ferries
+without using your location or saved places. Nothing entered there is saved or sent.
+
 ### Schedule Planner
 - **Calendar icon entry point** - opens as a modal from the header (RouteSelector, visible on every tab)
 - **Any future day** - prev/next-day stepper plus a JS-only month calendar popup (no native date-picker dependency, so it stays OTA-shippable); both are clamped to WSF's published valid date range
@@ -250,7 +254,8 @@ ferry-app/
 │   │   ├── KingstonBoardingPassPill.tsx  # Vehicle boarding-pass notice for Kingston departures
 │   │   ├── MainDepartureCard.tsx  # Large flippable main departure card
 │   │   ├── MonthCalendar.tsx     # JS-only month calendar popup for the Schedule Planner (no native date-picker dep)
-│   │   └── RouteSelector.tsx     # Route/direction picker header + planner entry point
+│   │   ├── RouteSelector.tsx     # Route/direction picker header + planner entry point
+│   │   └── SampleData.tsx        # Link that opens sample data, and the note shown while it's on
 │   │
 │   ├── context/
 │   │   ├── RouteContext.tsx      # Shared route state across tabs
@@ -271,6 +276,8 @@ ferry-app/
 │   │   ├── useTransitRecords.ts   # Transit time CRUD
 │   │   ├── useUserLocation.ts     # GPS location with foreground refresh
 │   │   └── useVesselLocations.ts  # Real-time vessel polling (5s)
+│   │
+│   ├── sample/                   # Sample data: made-up ferries, on/off state, in-memory storage
 │   │
 │   ├── types/
 │   │   ├── location.ts           # KnownLocation type (shared by utils/locations and store/personalLocations)

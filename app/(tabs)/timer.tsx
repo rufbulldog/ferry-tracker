@@ -6,6 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTimer } from '../../src/hooks/useTimer';
 import { useTransitRecords, useRecentTransitRecords, useSaveTransitRecord, useDeleteTransitRecord } from '../../src/hooks/useTransitRecords';
 import { useNextDepartures } from '../../src/hooks/useNextDepartures';
+import { SampleNote } from '../../src/components/SampleData';
+import { useSampleMode } from '../../src/sample/useSample';
 import { useTheme } from '../../src/context/ThemeContext';
 import { useUserLocation } from '../../src/hooks/useUserLocation';
 import { findNearestLocation, getTimerRouteDefault } from '../../src/utils/locations';
@@ -38,7 +40,12 @@ function formatRideDate(isoString: string): string {
   });
 }
 
+/** Sample data gets its own timer, so a ride being timed is still running afterwards. */
 export default function TimerScreen() {
+  return <Timer key={String(useSampleMode())} />;
+}
+
+function Timer() {
   const insets = useSafeAreaInsets();
   const [legId, setLegId] = useState<TimerLegId>('bi-home-to-ferry');
   const [vehicle, setVehicle] = useState<Vehicle>('bike');
@@ -135,6 +142,7 @@ export default function TimerScreen() {
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: theme.colors.pageBg }]} contentContainerStyle={[styles.content, { paddingTop: insets.top + 16 }]}>
+      <SampleNote />
       {/* Current leg — same anatomy as the Ferry tab's main card */}
       <View style={[styles.card, { backgroundColor: theme.colors.cardBg }, timer.isRunning && { borderWidth: 2, borderColor: theme.colors.error }]}>
         <View style={styles.body}>

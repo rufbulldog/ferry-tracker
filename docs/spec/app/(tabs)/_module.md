@@ -3,27 +3,27 @@ type: l2-module
 spec_version: 1
 path: app/(tabs)
 file_count: 6
-total_lines: 2812
+total_lines: 2853
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-12-25T23:42:58.399Z
+last_audited: 2026-12-27T22:38:16.300Z
 ---
 
 # app/(tabs) — Module Spec
 
 **Folder:** `app/(tabs)`
-**Files:** 6 · **Lines:** 2812
+**Files:** 6 · **Lines:** 2853
 
 ## File inventory
 
 | File | Lines | Purpose |
 |---|---|---|
 | [`_layout.tsx`](./_layout.md) | 90 |  |
-| [`index.tsx`](./index.md) | 595 |  |
-| [`settings.tsx`](./settings.md) | 525 |  |
-| [`timer.tsx`](./timer.md) | 618 |  |
-| [`trends.tsx`](./trends.md) | 584 |  |
-| [`vessels.tsx`](./vessels.md) | 400 |  |
+| [`index.tsx`](./index.md) | 601 |  |
+| [`settings.tsx`](./settings.md) | 546 |  |
+| [`timer.tsx`](./timer.md) | 626 | Sample data gets its own timer, so a ride being timed is still running afterwar… |
+| [`trends.tsx`](./trends.md) | 586 |  |
+| [`vessels.tsx`](./vessels.md) | 404 |  |
 
 ## Internal-only files
 

@@ -3,24 +3,24 @@ type: l2-module
 spec_version: 1
 path: src/context
 file_count: 3
-total_lines: 296
+total_lines: 306
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-12-23T06:25:19.931Z
+last_audited: 2026-12-27T22:38:16.301Z
 ---
 
 # src/context — Module Spec
 
 **Folder:** `src/context`
-**Files:** 3 · **Lines:** 296
+**Files:** 3 · **Lines:** 306
 
 ## File inventory
 
 | File | Lines | Purpose |
 |---|---|---|
-| [`BestSailingContext.tsx`](./BestSailingContext.md) | 110 | A plan for the Live Activity, and whether it's a drive (spots once under way). |
-| [`RouteContext.tsx`](./RouteContext.md) | 126 |  |
-| [`ThemeContext.tsx`](./ThemeContext.md) | 60 |  |
+| [`BestSailingContext.tsx`](./BestSailingContext.md) | 114 | A plan for the Live Activity, and whether it's a drive (spots once under way). |
+| [`RouteContext.tsx`](./RouteContext.md) | 128 |  |
+| [`ThemeContext.tsx`](./ThemeContext.md) | 64 |  |
 
 ## Public surface
 
@@ -42,7 +42,7 @@ Files in this folder imported from elsewhere:
   - `src/components/CheckInFAB.tsx`
   - `src/components/RouteSelector.tsx`
   - `src/hooks/useBestSailing.ts`
-- `ThemeContext.tsx` — used by 17 files
+- `ThemeContext.tsx` — used by 18 files
   - `app/(tabs)/_layout.tsx`
   - `app/(tabs)/index.tsx`
   - `app/(tabs)/settings.tsx`
@@ -60,6 +60,7 @@ Files in this folder imported from elsewhere:
   - `src/components/MainDepartureCard.tsx`
   - `src/components/MonthCalendar.tsx`
   - `src/components/RouteSelector.tsx`
+  - `src/components/SampleData.tsx`
 
 ## Cross-refs
 

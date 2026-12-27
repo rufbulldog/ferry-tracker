@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: app/(tabs)/timer.tsx
-content_sha: caf19cc6b9972b0a624bc01e4d7c425031fdaae79ba37e225a488a3d32e47539
+content_sha: c28d71e88c67bb135a6fb795608ed151f9dea68108ff1497acbeff2c41a943fb
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-12-21T02:02:43.538Z
+last_audited: 2026-12-27T22:38:16.131Z
 ---
 
 # timer.tsx
 
 **Path:** `app/(tabs)/timer.tsx`
-**Lines:** 618
+**Lines:** 626
 **Language:** TypeScript (TSX)
 
 ## Exports
@@ -20,15 +20,21 @@ last_audited: 2026-12-21T02:02:43.538Z
 |---|---|---|
 | `default` | default | `(): import("/Users/brandontaylor/Coding/ferry-app/node_modules/@types/react/index").JSX.Element` |
 
+### Documented exports
+
+- **`default`** — Sample data gets its own timer, so a ride being timed is still running afterwards.
+
 ## Imports
 
 **Internal:**
 - `../../src/components/CarMeter` (`CarMeter`)
+- `../../src/components/SampleData` (`SampleNote`)
 - `../../src/context/ThemeContext` (`useTheme`)
 - `../../src/hooks/useNextDepartures` (`useNextDepartures`)
 - `../../src/hooks/useTimer` (`useTimer`)
 - `../../src/hooks/useTransitRecords` (`useTransitRecords`, `useRecentTransitRecords`, `useSaveTransitRecord`, `useDeleteTransitRecord`)
 - `../../src/hooks/useUserLocation` (`useUserLocation`)
+- `../../src/sample/useSample` (`useSampleMode`)
 - `../../src/types/storage` (`TransitRecord`, `Vehicle`)
 - `../../src/utils/ferryDeparture` (`effectiveFerryDeparture`)
 - `../../src/utils/locations` (`findNearestLocation`, `getTimerRouteDefault`)

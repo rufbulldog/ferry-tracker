@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import {
   View,
   StyleSheet,
@@ -19,11 +19,17 @@ import * as Location from 'expo-location';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../src/context/ThemeContext';
 import { useRoute } from '../../src/context/RouteContext';
+import { SampleLink, SampleNote } from '../../src/components/SampleData';
+import { SAMPLE_LOCATION } from '../../src/sample/places';
+import { isSampleMode } from '../../src/sample/sampleMode';
+import { useSampleMode } from '../../src/sample/useSample';
 import { ALL_ROUTE_GROUPS, ROUTE_GROUPS } from '../../src/utils/routeGroups';
 import { Theme, THEME_GROUPS, getTheme } from '../../src/utils/themes';
 import {
   getPersonalCoords,
+  getPersonalLoadCount,
   setPersonalCoords,
+  subscribePersonalLocations,
   type PersonalCoords,
 } from '../../src/store/personalLocations';
 
@@ -54,7 +60,9 @@ const CABIN_ICON = require('../../assets/themes/cabin.png');
 // A tile shows the theme's picture (logo, emoji or cabin icon), or its name when there's none to show.
 function ThemeSwatch({ theme, isSelected, onSelect }: ThemeSwatchProps) {
   const [logoFailed, setLogoFailed] = useState(false);
-  const logoUrl = logoFailed ? undefined : theme.logoUrl;
+  // Logos come from the web, which sample data stays off.
+  const sample = useSampleMode();
+  const logoUrl = logoFailed || sample ? undefined : theme.logoUrl;
 
   return (
     <TouchableOpacity
@@ -116,20 +124,27 @@ function PersonalLocationsSection({ theme }: { theme: Theme }) {
   const [workLon, setWorkLon] = useState(coordToText(initial.work?.lon));
   const [saving, setSaving] = useState(false);
 
-  const fillCurrent = async (which: 'home' | 'work') => {
+  const currentPosition = async () => {
+    if (isSampleMode()) return SAMPLE_LOCATION;
     const { status } = await Location.requestForegroundPermissionsAsync();
     if (status !== 'granted') {
       Alert.alert(
         'Location permission needed',
         'Enable location access to use your current position.'
       );
-      return;
+      return null;
     }
     const pos = await Location.getCurrentPositionAsync({
       accuracy: Location.Accuracy.Balanced,
     });
-    const lat = String(pos.coords.latitude);
-    const lon = String(pos.coords.longitude);
+    return pos.coords;
+  };
+
+  const fillCurrent = async (which: 'home' | 'work') => {
+    const position = await currentPosition();
+    if (!position) return;
+    const lat = String(position.latitude);
+    const lon = String(position.longitude);
     if (which === 'home') {
       setHomeLat(lat);
       setHomeLon(lon);
@@ -331,6 +346,9 @@ function CheckInContactSection({ theme }: { theme: Theme }) {
 export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
   const { themeName, theme, mode, date, setTheme } = useTheme();
+  // The two forms copy the saved places when they mount, so start them over when
+  // sample data opens or closes and other places are loaded.
+  const placesLoaded = useSyncExternalStore(subscribePersonalLocations, getPersonalLoadCount);
 
   return (
     <ScrollView
@@ -340,6 +358,8 @@ export default function SettingsScreen() {
       <Text style={[styles.pageTitle, { color: theme.colors.text }]}>
         Settings
       </Text>
+
+      <SampleNote />
 
       <View style={[styles.section, { backgroundColor: theme.colors.cardBg }]}>
         <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
@@ -373,9 +393,9 @@ export default function SettingsScreen() {
 
       <RoutesSection theme={theme} />
 
-      <PersonalLocationsSection theme={theme} />
+      <PersonalLocationsSection key={`places-${placesLoaded}`} theme={theme} />
 
-      <CheckInContactSection theme={theme} />
+      <CheckInContactSection key={`contact-${placesLoaded}`} theme={theme} />
 
       <View style={[styles.section, { backgroundColor: theme.colors.cardBg }]}>
         <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
@@ -384,6 +404,7 @@ export default function SettingsScreen() {
         <Text style={[styles.infoText, { color: theme.colors.textMuted }]}>
           Ferry Tracker {getBuildInfo()}
         </Text>
+        <SampleLink />
       </View>
     </ScrollView>
   );

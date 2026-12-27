@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, useEffect, useRef, ReactNode } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { appStorage } from '../sample/storage';
+import { useSampleMode } from '../sample/useSample';
 import { Route } from '../utils/constants';
 import {
   ROUTE_GROUPS,
@@ -38,14 +39,15 @@ export function RouteProvider({ children }: { children: ReactNode }) {
   const [animationDirection, setAnimationDirection] = useState<AnimationDirection>(null);
   const [enabledGroups, setEnabledGroups] = useState<RouteGroup[]>(DEFAULT_ENABLED_ROUTE_GROUPS);
   const userHasSelected = useRef(false);
+  const sample = useSampleMode();
 
+  // Runs again when sample data opens or closes: each side has its own choices.
   useEffect(() => {
-    AsyncStorage.getItem(ENABLED_GROUPS_KEY)
-      .then((raw) => {
-        if (raw) setEnabledGroups(normalizeEnabledGroups(JSON.parse(raw)));
-      })
+    userHasSelected.current = false;
+    appStorage.getItem(ENABLED_GROUPS_KEY)
+      .then((raw) => setEnabledGroups(normalizeEnabledGroups(raw ? JSON.parse(raw) : null)))
       .catch(() => {});
-  }, []);
+  }, [sample]);
 
   const setGroupEnabled = useCallback((group: RouteGroup, enabled: boolean) => {
     setEnabledGroups((prev) => {
@@ -54,7 +56,7 @@ export function RouteProvider({ children }: { children: ReactNode }) {
       const next = normalizeEnabledGroups(
         enabled ? [...prev, group] : prev.filter((g) => g !== group),
       );
-      AsyncStorage.setItem(ENABLED_GROUPS_KEY, JSON.stringify(next)).catch(() => {});
+      appStorage.setItem(ENABLED_GROUPS_KEY, JSON.stringify(next)).catch(() => {});
       return next;
     });
   }, []);

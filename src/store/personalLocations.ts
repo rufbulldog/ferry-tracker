@@ -1,4 +1,4 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { appStorage, PERSONAL_LOCATIONS_KEY as STORAGE_KEY } from '../sample/storage';
 import type { KnownLocation } from '../types/location';
 
 export interface Coord {
@@ -12,12 +12,11 @@ export interface PersonalCoords {
   contactNumber?: string;
 }
 
-const STORAGE_KEY = '@ferry_app_personal_locations';
-
 // In-memory cache so the (synchronous) location helpers can read current coords
 // without an async round-trip. Populated by loadPersonalLocations() at startup
 // and kept in sync by setPersonalCoords().
 let cache: PersonalCoords = {};
+let loadCount = 0;
 const listeners = new Set<() => void>();
 
 function emit(): void {
@@ -27,6 +26,11 @@ function emit(): void {
 /** Current home/work coords and contact number (synchronous read of the cache). */
 export function getPersonalCoords(): PersonalCoords {
   return cache;
+}
+
+/** How many times the places were loaded: 0 before startup, up again when sample data opens or closes. */
+export function getPersonalLoadCount(): number {
+  return loadCount;
 }
 
 /** Current check-in contact number (synchronous read of the cache). */
@@ -53,12 +57,13 @@ export function getPersonalLocations(): KnownLocation[] {
 export async function loadPersonalLocations(): Promise<boolean> {
   let dataLost = false;
   try {
-    const raw = await AsyncStorage.getItem(STORAGE_KEY);
+    const raw = await appStorage.getItem(STORAGE_KEY);
     cache = raw ? (JSON.parse(raw) as PersonalCoords) : {};
   } catch {
     dataLost = true;
     cache = {};
   }
+  loadCount += 1;
   emit();
   return dataLost;
 }
@@ -66,7 +71,7 @@ export async function loadPersonalLocations(): Promise<boolean> {
 /** Persist new coords and update the cache. */
 export async function setPersonalCoords(next: PersonalCoords): Promise<void> {
   cache = next;
-  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  await appStorage.setItem(STORAGE_KEY, JSON.stringify(next));
   emit();
 }
 

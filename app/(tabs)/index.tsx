@@ -7,7 +7,6 @@ import {
   ActivityIndicator,
 } from "react-native";
 import { Text, Card } from "react-native-paper";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useState, useCallback, useMemo, useRef, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -44,6 +43,9 @@ import {
 import { formatTime } from "../../src/utils/time";
 import { TRAVEL_TIMES } from "../../src/utils/transitConfig";
 import { Vehicle } from "../../src/types/storage";
+import { SampleLink, SampleNote } from "../../src/components/SampleData";
+import { appStorage } from "../../src/sample/storage";
+import { useSampleMode } from "../../src/sample/useSample";
 
 const DEPARTURE_LIFT = 24;
 
@@ -68,6 +70,7 @@ export default function DepartScreen() {
   const queryClient = useQueryClient();
   const { route, animationDirection, clearAnimation } = useRoute();
   const { theme } = useTheme();
+  const sample = useSampleMode();
 
   // Simple slide + fade animation for direction changes
   const slideAnim = useState(() => new Animated.Value(0))[0];
@@ -96,14 +99,13 @@ export default function DepartScreen() {
     }
   }, [animationDirection, clearAnimation, slideAnim, opacityAnim]);
 
-  // Restore the persisted vehicle once on mount.
+  // Restore the persisted vehicle on mount, and when sample data opens or closes.
   useEffect(() => {
-    AsyncStorage.getItem(VEHICLE_KEY)
-      .then((v) => {
-        if (v === "bike" || v === "car") setVehicle(v);
-      })
+    appStorage
+      .getItem(VEHICLE_KEY)
+      .then((v) => setVehicle(v === "car" ? "car" : "bike"))
       .catch(() => {});
-  }, []);
+  }, [sample]);
 
   useEffect(() => {
     const interval = setInterval(() => setTick((t) => t + 1), 60_000);
@@ -112,7 +114,7 @@ export default function DepartScreen() {
 
   const chooseVehicle = useCallback((v: Vehicle) => {
     setVehicle(v);
-    AsyncStorage.setItem(VEHICLE_KEY, v).catch(() => {});
+    appStorage.setItem(VEHICLE_KEY, v).catch(() => {});
   }, []);
 
   const { data: departures, isLoading, error } = useNextDepartures(route);
@@ -392,6 +394,8 @@ export default function DepartScreen() {
         />
       }
     >
+      <SampleNote />
+
       {isLoading && !refreshing && (
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={theme.colors.primary500} />
@@ -415,6 +419,7 @@ export default function DepartScreen() {
             <Text variant="bodySmall" style={{ color: theme.colors.textMuted }}>
               Pull down to refresh
             </Text>
+            <SampleLink />
           </Card.Content>
         </Card>
       )}
@@ -428,6 +433,7 @@ export default function DepartScreen() {
             <Text variant="bodySmall" style={{ color: theme.colors.textMuted }}>
               Pull down to refresh
             </Text>
+            <SampleLink />
           </Card.Content>
         </Card>
       )}

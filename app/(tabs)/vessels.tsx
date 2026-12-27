@@ -5,6 +5,8 @@ import MapView, { Marker, Polyline } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useVesselLocations } from '../../src/hooks/useVesselLocations';
 import { useRoute } from '../../src/context/RouteContext';
+import { SampleNote } from '../../src/components/SampleData';
+import { useSampleMode } from '../../src/sample/useSample';
 import { useTheme } from '../../src/context/ThemeContext';
 import { Theme } from '../../src/utils/themes';
 import { ROUTE_GROUPS, RouteGroup } from '../../src/utils/routeGroups';
@@ -224,6 +226,7 @@ export default function VesselsScreen() {
 
   // Polls every 5 s; a failed refetch keeps the last positions but drops "Live".
   const live = !!data && !error;
+  const sample = useSampleMode();
   const groupsShown = groups;
 
   return (
@@ -239,7 +242,7 @@ export default function VesselsScreen() {
           rotateEnabled={false}
           pitchEnabled={false}
           showsPointsOfInterests={false}
-          showsUserLocation
+          showsUserLocation={!sample}
           onPress={() => setSelection(null)}
         >
           {groupsShown.map((g) => {
@@ -283,12 +286,13 @@ export default function VesselsScreen() {
             ]}
           />
           <Text style={[styles.liveText, { color: theme.colors.text }]}>
-            {live ? 'Live' : 'Updating…'}
+            {!live ? 'Updating…' : sample ? 'Sample' : 'Live'}
           </Text>
         </View>
       </View>
 
       <ScrollView contentContainerStyle={styles.list}>
+        <SampleNote />
         {error && !data ? (
           <Text style={{ color: theme.colors.error }}>Couldn&apos;t load vessel positions.</Text>
         ) : isLoading ? (
