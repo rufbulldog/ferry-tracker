@@ -2,7 +2,7 @@
   "expo": {
     "name": "Ferry Tracker",
     "slug": "ferry-tracker",
-    "version": "1.14.1",
+    "version": "1.15.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",

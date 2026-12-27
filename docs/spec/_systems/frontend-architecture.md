@@ -6,7 +6,7 @@ discovered_from: code-graph + repo config
 resource_count: 21
 extractor_version: 1.0.2
 renderer_version: 1.0.2
-last_audited: 2026-12-27T22:38:16.302Z
+last_audited: 2026-12-27T22:48:54.606Z
 ---
 
 # Frontend architecture — System Spec

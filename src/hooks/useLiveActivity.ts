@@ -67,7 +67,8 @@ export function useLiveActivity(
 
   useEffect(() => {
     if (!FerryLive || !active || !source) return;
-    const live = withEnRoute(source, nowMs, true, enRoute.current, startSpaces.current);
+    // The on-the-way layout has no room for the note, so sample data stays on leave-by.
+    const live = withEnRoute(source, nowMs, !sample, enRoute.current, startSpaces.current);
     if (live.enRoute) enRoute.current = true;
     const state = sample ? { ...live, note: "Sample data" } : live;
     const key = JSON.stringify(state);

@@ -2,16 +2,16 @@
 type: l1-file
 spec_version: 1
 source: src/hooks/useLiveActivity.ts
-content_sha: b3d28ad7791701c82df0fcab51cb9b1f74937899290d951f44c1eb3971371b1f
+content_sha: 0b5b62b316a4e69ae239858d371d0098ed2014efe272ae6d1ecce6bbaa54feb5
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-12-27T22:38:16.222Z
+last_audited: 2026-12-27T22:48:54.568Z
 ---
 
 # useLiveActivity.ts
 
 **Path:** `src/hooks/useLiveActivity.ts`
-**Lines:** 135
+**Lines:** 136
 **Language:** TypeScript
 
 ## Exports

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-27T22:46:46.233Z",
+  "generated_at": "2026-12-27T22:48:54.610Z",
   "files": {
     "app/(tabs)/_layout.tsx": {
       "content_sha256": "6a46390f845ecfc4c44ac1154e154aa98a0fc5d491027ed28666a1a351ac51a9",
@@ -346,11 +346,11 @@
       "last_audited": "2026-11-02T03:07:16.435Z"
     },
     "src/hooks/useLiveActivity.ts": {
-      "content_sha256": "b3d28ad7791701c82df0fcab51cb9b1f74937899290d951f44c1eb3971371b1f",
+      "content_sha256": "0b5b62b316a4e69ae239858d371d0098ed2014efe272ae6d1ecce6bbaa54feb5",
       "spec_path": "docs/spec/src/hooks/useLiveActivity.md",
       "extractor_version": "1.1.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-27T22:38:16.222Z"
+      "last_audited": "2026-12-27T22:48:54.568Z"
     },
     "src/hooks/useNextDepartures.ts": {
       "content_sha256": "aa38e8a4de701355c062df10d0f26aa16bd4d0f6c3f729c91b4bda8dbef7b90d",
@@ -782,11 +782,11 @@
       "last_audited": "2026-12-27T22:38:16.301Z"
     },
     "src/hooks": {
-      "input_hashes_sha256": "4dac99a1e98551672afccf88c3fd3afc1ad211fa0c81a0409b3e76b20c74d571",
+      "input_hashes_sha256": "108f48a4afdd27836f1f8f6d46425f8c75bf8753132a56031717d0c9d63aaf85",
       "spec_path": "docs/spec/src/hooks/_module.md",
       "extractor_version": "1.0.0",
       "renderer_version": "1.0.0",
-      "last_audited": "2026-12-27T22:38:16.302Z"
+      "last_audited": "2026-12-27T22:48:54.606Z"
     },
     "src/sample": {
       "input_hashes_sha256": "bcd3fddea534f25f3d834883ac4c966821c411f1187154d4f6ca5bd8977ba8de",
@@ -833,11 +833,11 @@
       "last_audited": "2026-12-27T22:46:46.233Z"
     },
     "frontend-architecture": {
-      "input_sha256": "41fea9868e8fce5d15fe08f28c752e5dbe58ae9fdd200251e3e577157538ab2d",
+      "input_sha256": "533f92ae4844f2b7a4326b998cefb011d4c123ec2eb03fa203a76b9471c97f82",
       "spec_path": "docs/spec/_systems/frontend-architecture.md",
       "extractor_version": "1.0.2",
       "renderer_version": "1.0.2",
-      "last_audited": "2026-12-27T22:38:16.307Z"
+      "last_audited": "2026-12-27T22:48:54.609Z"
     },
     "tech-stack": {
       "input_sha256": "0658c2899cf5f3d3d0475f9e7be68d52c6609af64df184201ebe96f28afc329c",

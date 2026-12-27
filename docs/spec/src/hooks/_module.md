@@ -3,16 +3,16 @@ type: l2-module
 spec_version: 1
 path: src/hooks
 file_count: 18
-total_lines: 1703
+total_lines: 1704
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-12-27T22:38:16.302Z
+last_audited: 2026-12-27T22:48:54.606Z
 ---
 
 # src/hooks — Module Spec
 
 **Folder:** `src/hooks`
-**Files:** 18 · **Lines:** 1703
+**Files:** 18 · **Lines:** 1704
 
 ## File inventory
 
@@ -25,7 +25,7 @@ last_audited: 2026-12-27T22:38:16.302Z
 | [`useDriveTimes.ts`](./useDriveTimes.md) | 82 | Apple Maps road drive times (with traffic) from `origin` to each point. |
 | [`useFutureSchedule.ts`](./useFutureSchedule.md) | 49 | Full sailing list for a route on a given date (YYYY-MM-DD). Schedules are |
 | [`useLatestDeparture.ts`](./useLatestDeparture.md) | 50 |  |
-| [`useLiveActivity.ts`](./useLiveActivity.md) | 135 | Mirror a plan into a Live Activity (Lock Screen, Dynamic Island, and the |
+| [`useLiveActivity.ts`](./useLiveActivity.md) | 136 | Mirror a plan into a Live Activity (Lock Screen, Dynamic Island, and the |
 | [`useNextDepartures.ts`](./useNextDepartures.md) | 52 |  |
 | [`useRecommendation.ts`](./useRecommendation.md) | 240 |  |
 | [`useTerminalBulletins.ts`](./useTerminalBulletins.md) | 30 |  |
