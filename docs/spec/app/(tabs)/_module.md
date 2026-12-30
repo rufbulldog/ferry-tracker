@@ -6,7 +6,7 @@ file_count: 6
 total_lines: 2853
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-12-27T22:38:16.300Z
+last_audited: 2026-12-30T06:44:11.899Z
 ---
 
 # app/(tabs) — Module Spec

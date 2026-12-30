@@ -1,6 +1,6 @@
 /**
  * GET /plan — the "best sailing from here" brain, server-side, for clients
- * that aren't the Ferry Tracker app (trip-app, a future Watch app).
+ * that aren't the Ferry Tracker app (a trip-planning app, a future Watch app).
  *
  * Pure: the handler (index.ts) fetches WSF + recorded history and hands it
  * here. The departure composition, car-overflow estimate and sailing picker are

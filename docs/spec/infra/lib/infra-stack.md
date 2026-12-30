@@ -2,10 +2,10 @@
 type: l1-file
 spec_version: 1
 source: infra/lib/infra-stack.ts
-content_sha: 75c6ba746467532d245cb6913c4650c0f22565825a4033bdcc40879516a52e22
+content_sha: c83aa223b6bc2e25d48babf55a3278b817adda47708cec084046f2de299405d7
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-11-02T02:40:10.651Z
+last_audited: 2026-12-30T06:44:11.827Z
 ---
 
 # infra-stack.ts

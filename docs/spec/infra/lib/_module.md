@@ -6,7 +6,7 @@ file_count: 1
 total_lines: 218
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-11-02T02:40:10.725Z
+last_audited: 2026-12-30T06:44:11.899Z
 ---
 
 # infra/lib — Module Spec

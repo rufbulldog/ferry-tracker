@@ -2,7 +2,7 @@
 
 ## As built (2026-11-01) — the contract clients use
 
-Built to serve trip-app (Seattle → Bremerton vs Edmonds → Kingston leg) and, later,
+Built to serve a separate trip-planning app (Seattle → Bremerton vs Edmonds → Kingston) and, later,
 a Watch app. It **differs from the original design below** on these points:
 - **Live fetch, not a collector snapshot.** This is Option A, with a 30 s warm-container cache
   and an API Gateway throttle on `GET /plan` (5 rps, burst 10).

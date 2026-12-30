@@ -81,7 +81,7 @@ The old Time and Leave tabs, combined into one Next Sailing card.
 ### Settings Tab
 - **Theme selection** - 25 themes grouped as Basics, Colleges, Sports teams and Seasonal; light/dark follows the phone
 - **Persistent preference** - selected theme saved to AsyncStorage
-- **Picture tiles** - team and college logos, the Cabin app icon, or the month's emoji for Holidays; a tile shows the theme's name when it has no picture or the logo fails to load
+- **Picture tiles** - team and college logos, a tree icon for Cabin, or the month's emoji for Holidays; a tile shows the theme's name when it has no picture or the logo fails to load
 - **Personal locations** - optional home/work coordinates for GPS auto-routing; stored on-device only
 - **Check-in contact** - optional phone number for the "Send ETA" button; stored on-device only
 

@@ -93,7 +93,7 @@ export class InfraStack extends cdk.Stack {
     });
 
     // Plan Lambda - GET /plan, the "best sailing from here" brain for other
-    // clients (trip-app, a future Watch app). Bundles the app's own
+    // clients (a trip-planning app, a future Watch app). Bundles the app's own
     // src/utils planning modules, so it reads WSF directly plus recorded history.
     const planFn = new nodejs.NodejsFunction(this, 'PlanFunction', {
       functionName: 'ferry-plan',

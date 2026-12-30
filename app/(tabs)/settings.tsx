@@ -54,7 +54,7 @@ interface ThemeSwatchProps {
   onSelect: () => void;
 }
 
-// Cabin has no team logo: its tile is that app's icon.
+// Cabin has no team logo: its tile is a bundled picture.
 const CABIN_ICON = require('../../assets/themes/cabin.png');
 
 // A tile shows the theme's picture (logo, emoji or cabin icon), or its name when there's none to show.

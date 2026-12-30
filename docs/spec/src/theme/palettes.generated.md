@@ -2,10 +2,10 @@
 type: l1-file
 spec_version: 1
 source: src/theme/palettes.generated.ts
-content_sha: 1de161cf8c2277eb474886d385e77fffb1fa910e52407dad38dd70e6489c834f
+content_sha: 39c7d83d57f3f34c57ee974147cc26f63ac59334ea79f79259fff243b5995e45
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-12-25T23:42:58.392Z
+last_audited: 2026-12-30T06:44:11.892Z
 ---
 
 # palettes.generated.ts

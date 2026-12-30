@@ -6,7 +6,7 @@ file_count: 2
 total_lines: 740
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-11-12T07:28:28.259Z
+last_audited: 2026-12-30T06:44:11.899Z
 ---
 
 # infra/lambda/plan — Module Spec

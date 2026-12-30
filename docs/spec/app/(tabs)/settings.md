@@ -2,10 +2,10 @@
 type: l1-file
 spec_version: 1
 source: app/(tabs)/settings.tsx
-content_sha: 47152c81ad981d98f5773997bacd05a0242106d335cae4d17b51a53cf8b0343f
+content_sha: 05cd21290ad9365bbf1762126ffd05f0a91a67cf487a621dde25d4ef790bc351
 extractor_version: 1.1.0
 renderer_version: 1.0.0
-last_audited: 2026-12-27T22:38:16.128Z
+last_audited: 2026-12-30T06:44:11.810Z
 ---
 
 # settings.tsx

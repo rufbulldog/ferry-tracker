@@ -6,7 +6,7 @@ file_count: 1
 total_lines: 2278
 extractor_version: 1.0.0
 renderer_version: 1.0.0
-last_audited: 2026-12-25T23:42:58.399Z
+last_audited: 2026-12-30T06:44:11.900Z
 ---
 
 # src/theme — Module Spec
